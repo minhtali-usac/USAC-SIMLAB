@@ -151,9 +151,11 @@ export function Home() {
               <div className="grid">
                 {mods.filter((m) => m.ready).map((m) => {
                   const img = IMAGES[m.id];
-                  const external = !!m.href;
+                  const hasHref = !!m.href;
+                  const newTab = !!m.href && /^https?:\/\//i.test(m.href);
+                  const badge = m.hrefLabel ?? (newTab ? 'AstroSphere ↗' : 'Orrery →');
                   return (
-                    <div key={m.id} className={`card${external ? ' external' : ''}`}>
+                    <div key={m.id} className={`card${hasHref ? ' external' : ''}`}>
                       <div className="thumb">
                         {img ? (
                           <img src={img.src} alt={tx(img.caption)} loading="lazy" decoding="async" style={{ objectPosition: img.pos }} />
@@ -165,7 +167,7 @@ export function Home() {
                             © {img.credit.split(',')[0]} · {img.license}
                           </span>
                         )}
-                        {external && <span className="thumb-badge">AstroSphere ↗</span>}
+                        {hasHref && <span className="thumb-badge">{badge}</span>}
                       </div>
                       <div className="body">
                         <div className="meta">
@@ -175,7 +177,7 @@ export function Home() {
                         <h3>{tx(m.title)}</h3>
                         <p><MathText text={tx(m.summary)} /></p>
                         {img && <p className="card-caption">{tx(img.caption)}</p>}
-                        {external && (
+                        {hasHref && m.load && (
                           <a className="card-alt" href={`#/m/${m.id}`}>
                             {tx({ vi: 'Hoặc mở bản rút gọn trong SimLab →', en: 'Or open the compact SimLab version →' })}
                           </a>
@@ -183,9 +185,9 @@ export function Home() {
                       </div>
                       <a
                         className="card-link"
-                        href={external ? m.href : `#/m/${m.id}`}
-                        {...(external ? { target: '_blank', rel: 'noopener' } : {})}
-                        aria-label={`${m.code} ${tx(m.title)}${external ? ' (AstroSphere)' : ''}`}
+                        href={hasHref ? m.href : `#/m/${m.id}`}
+                        {...(newTab ? { target: '_blank', rel: 'noopener' } : {})}
+                        aria-label={`${m.code} ${tx(m.title)}${hasHref ? ` (${badge})` : ''}`}
                       />
                     </div>
                   );

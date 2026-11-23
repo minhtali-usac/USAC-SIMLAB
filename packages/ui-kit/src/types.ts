@@ -60,7 +60,9 @@ export interface ModuleMeta {
   tags?: string[];
   /** true → implemented; false → listed as roadmap. */
   ready: boolean;
-  /** External companion app (opens in a new tab instead of the built-in module). */
+  /** External or standalone lab app URL (replaces the built-in module card link). */
   href?: string;
+  /** Optional badge text for the card thumbnail when `href` is set (e.g. "Orrery →", "AstroSphere ↗"). */
+  hrefLabel?: string;
   load?: () => Promise<{ default: ComponentType }>;
 }

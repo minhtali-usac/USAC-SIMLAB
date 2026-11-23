@@ -7,6 +7,10 @@
   "description": "Shared UI primitives for USAC SimLab apps — i18n, URL params/router, controls, KaTeX, Model Card, fidelity badge and icons.",
   "main": "src/index.ts",
   "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles/ui-kit.css"
+  },
   "dependencies": {
     "katex": "0.16.11",
     "zustand": "4.5.5"

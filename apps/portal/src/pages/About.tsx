@@ -134,7 +134,7 @@ export function About() {
               <p className="about-dim">{tx(g.blurb)}</p>
               <ul className="about-mods">
                 {mods.map((m) => (
-                  <li key={m.id}><a href={`#/m/${m.id}`}><span className="about-code">{m.code}</span>{tx(m.title)}</a> <FidelityBadge level={m.fidelity} short /></li>
+                  <li key={m.id}><a href={m.href && !m.load ? m.href : `#/m/${m.id}`}><span className="about-code">{m.code}</span>{tx(m.title)}</a> <FidelityBadge level={m.fidelity} short /></li>
                 ))}
               </ul>
             </div>

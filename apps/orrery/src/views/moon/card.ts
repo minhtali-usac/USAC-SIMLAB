@@ -1,4 +1,4 @@
-import type { ModelCard } from '../types';
+import type { ModelCard } from '@usac/ui-kit';
 
 /**
  * Model Card · A3 - Các pha Mặt Trăng.

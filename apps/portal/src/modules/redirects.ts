@@ -16,10 +16,13 @@ export interface ResolvedRedirect {
 }
 
 /**
- * Per-module overrides for standalone lab apps (Gate 1+).
- * At Gate 0 every module still lives in the portal, so this table stays empty.
+ * Per-module overrides for standalone lab apps (Gate 1+: Orrery owns E1, A3, F3).
  */
-const LAB_OVERRIDES: Partial<Record<string, RedirectTarget>> = {};
+const LAB_OVERRIDES: Partial<Record<string, RedirectTarget>> = {
+  e1: { kind: 'external', url: './orrery/#/' },
+  a3: { kind: 'external', url: './orrery/#/?view=moon' },
+  f3: { kind: 'external', url: './orrery/#/?view=light' },
+};
 
 /**
  * Legacy-link redirect table keyed by every module id in `registry.ts`.

@@ -8,10 +8,10 @@ import { SHOW_F4_F8 } from './visibility';
  */
 export const MODULES: ModuleMeta[] = [
   // ── A · Foundations ──
-  { id: 'a1', code: 'A1', group: 'A', fidelity: 'A', ready: true, href: ASTROSPHERE_URL, load: () => import('./a1-sun/index'),
+  { id: 'a1', code: 'A1', group: 'A', fidelity: 'A', ready: true, href: ASTROSPHERE_URL, hrefLabel: 'AstroSphere ↗', load: () => import('./a1-sun/index'),
     title: { vi: 'Chuyển động của Mặt Trời', en: 'Motions of the Sun' },
     summary: { vi: 'Thiên cầu 3D tại vị trí của bạn: đường đi của Mặt Trời theo ngày và vĩ độ, giờ mọc/lặn, phương trình thời gian, analemma và bầu trời sao thật.', en: 'A 3D celestial sphere at your location: the Sun’s daily path by date and latitude, sunrise/sunset, the equation of time, the analemma and the real night sky.' } },
-  { id: 'a3', code: 'A3', group: 'A', fidelity: 'A', ready: true, load: () => import('./a3-moon/index'),
+  { id: 'a3', code: 'A3', group: 'A', fidelity: 'A', ready: true, href: './orrery/#/?view=moon', hrefLabel: 'Orrery →',
     title: { vi: 'Các pha Mặt Trăng', en: 'Lunar Phases' },
     summary: { vi: 'Góc nhìn từ trên xuống và từ đường chân trời, đồng bộ theo ngày thật: pha, giờ mọc/lặn, trăng non – trăng tròn kế tiếp.', en: 'Top-down and horizon views synchronised to real dates: phase, rise/set, next new and full moon.' } },
   { id: 'a4', code: 'A4', group: 'A', fidelity: 'A', ready: true, load: () => import('./a4-exoplanets/index'),
@@ -78,7 +78,7 @@ export const MODULES: ModuleMeta[] = [
     title: { vi: 'Sóng hấp dẫn', en: 'Gravitational Waves' },
     summary: { vi: 'Dạng sóng PN, chirp, dữ liệu GW150914 (GWOSC).', en: 'PN waveforms, chirps, GW150914 data (GWOSC).' } },
   // ── E · Extensions ──
-  { id: 'e1', code: 'E1', group: 'E', fidelity: 'A', ready: true, load: () => import('./e1-solarsystem/index'),
+  { id: 'e1', code: 'E1', group: 'E', fidelity: 'A', ready: true, href: './orrery/#/', hrefLabel: 'Orrery →',
     title: { vi: 'Hệ Mặt Trời 3D theo thời gian thực', en: 'Real-Time 3D Solar System' },
     summary: { vi: 'Tám hành tinh theo VSOP87 (sai số vài giây cung) và 17 vệ tinh lớn, hướng trục quay IAU, ánh sáng và bóng nhật/nguyệt thực kiểu Celestia; tỉ lệ thật hoặc phóng đại, kiểm chứng với JPL Horizons.', en: 'The eight planets from VSOP87 (arcsecond-level errors) and 17 major moons, IAU spin axes, Celestia-style lighting and eclipse shadows; true or exaggerated scale, checked against JPL Horizons.' } },
   { id: 'e2', code: 'E2', group: 'E', fidelity: 'A', ready: false,
@@ -94,7 +94,7 @@ export const MODULES: ModuleMeta[] = [
   { id: 'f2', code: 'F2', group: 'F', fidelity: 'A', ready: true, load: () => import('./f2-soundlight/index'),
     title: { vi: 'Âm thanh và ánh sáng', en: 'Sound and Light' },
     summary: { vi: 'Sóng dọc cần môi trường, sóng ngang băng qua chân không: tốc độ âm theo khí và nhiệt độ, ánh sáng c/n, và đếm giây giữa chớp và sấm.', en: 'Longitudinal waves need a medium, transverse light crosses vacuum: sound speed by gas and temperature, light c/n, and counting seconds from flash to thunder.' } },
-  { id: 'f3', code: 'F3', group: 'F', fidelity: 'A', ready: true, load: () => import('./f3-lightspeed/index'),
+  { id: 'f3', code: 'F3', group: 'F', fidelity: 'A', ready: true, href: './orrery/#/?view=light', hrefLabel: 'Orrery →',
     title: { vi: 'Tốc độ ánh sáng: một chuyến đi thật', en: 'The Speed of Light: a Real Journey' },
     summary: { vi: 'Bắn một tia sáng tới Mặt Trăng, các hành tinh, các sao và thiên hà Andromeda - khoảng cách đúng hôm nay, thời gian đúng tốc độ thật.', en: 'Fire a beam of light to the Moon, the planets, the stars and Andromeda - today’s distances, timed at the true speed.' } },
   // F4–F8: temporarily hidden, see visibility.ts
