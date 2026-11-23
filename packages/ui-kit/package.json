@@ -1,0 +1,17 @@
+{
+  "name": "@usac/ui-kit",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "type": "module",
+  "description": "Shared UI primitives for USAC SimLab apps — i18n, URL params/router, controls, KaTeX, Model Card, fidelity badge and icons.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "katex": "0.16.11",
+    "zustand": "4.5.5"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1"
+  }
+}
