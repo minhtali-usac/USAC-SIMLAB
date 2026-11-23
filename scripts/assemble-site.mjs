@@ -3,14 +3,18 @@ import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
 const portalDist = path.join(root, 'apps', 'portal', 'dist');
-const orreryDist = path.join(root, 'apps', 'orrery', 'dist');
-const target = path.join(portalDist, 'orrery');
 
-if (!fs.existsSync(orreryDist)) {
-  console.error(`Missing Orrery build output at ${orreryDist}`);
-  process.exit(1);
+const labs = [
+  { name: 'Orrery', src: path.join(root, 'apps', 'orrery', 'dist'), dst: path.join(portalDist, 'orrery') },
+  { name: 'Mission', src: path.join(root, 'apps', 'mission', 'dist'), dst: path.join(portalDist, 'mission') },
+];
+
+for (const lab of labs) {
+  if (!fs.existsSync(lab.src)) {
+    console.error(`Missing ${lab.name} build output at ${lab.src}`);
+    process.exit(1);
+  }
+  fs.rmSync(lab.dst, { recursive: true, force: true });
+  fs.cpSync(lab.src, lab.dst, { recursive: true });
+  console.log(`Assembled ${lab.name} into ${path.relative(root, lab.dst)}`);
 }
-
-fs.rmSync(target, { recursive: true, force: true });
-fs.cpSync(orreryDist, target, { recursive: true });
-console.log(`Assembled Orrery into ${path.relative(root, target)}`);

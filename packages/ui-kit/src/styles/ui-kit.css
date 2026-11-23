@@ -178,6 +178,26 @@ button, input, select { font: inherit; color: inherit; }
 [data-theme='light'] .notice-ribbon { color: #92400e; }
 .scale-note { font-size: 11.5px; color: var(--text-faint); background: color-mix(in srgb, var(--canvas-bg) 75%, transparent); padding: 3px 8px; border-radius: 6px; border: 1px dashed var(--border-strong); }
 
+/* ───────────── Stage legends & charts ───────────── */
+.legend {
+  display: flex; flex-direction: column; gap: 4px; padding: 8px 11px; font-size: 12px;
+  background: color-mix(in srgb, var(--panel-solid) 82%, transparent); border: 1px solid var(--border); border-radius: 10px;
+  backdrop-filter: blur(6px); color: var(--text-dim); max-width: 260px;
+}
+.legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 7px; }
+.legend i.dot { width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; }
+
+.chart { width: 100%; position: relative; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text { fill: var(--canvas-text); font-family: var(--mono); font-size: 10.5px; }
+.chart .axis-title { font-family: var(--font); font-size: 11px; fill: var(--text-dim); }
+.chart .grid line { stroke: var(--canvas-grid); }
+.chart .axis line, .chart .axis path { stroke: var(--canvas-axis); }
+.chart-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 10px 4px; }
+.chart-card h4 { margin: 0 0 4px 4px; font-size: 12px; color: var(--text-dim); font-weight: 600; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: var(--text-dim); padding: 2px 4px 6px; }
+.chart-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+
 .panel-section { border-bottom: 1px solid var(--border); }
 .panel-section > summary {
   list-style: none; cursor: pointer; user-select: none;

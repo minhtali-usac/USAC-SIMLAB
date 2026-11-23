@@ -1,30 +1,27 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { stepNBody, totalEnergy, angularMomentumZ, toCenterOfMass, cloneSystem, type NBodySystem, type Integrator } from '@usac/sim-core';
-import { SimLayout } from '../../components/SimLayout';
 import { Section, Slider, Readout, Readouts, Select, Toggle, useT, fix, sci, useParam, useLevelAtLeast } from '@usac/ui-kit';
 import { Timeline } from '../../components/Timeline';
 import { LineChart, ChartCard } from '../../components/LineChart';
 import { useAnimationFrame, useCanvas2D, usePalette, usePointer } from '../../lib/hooks';
 import { clear, drawBackgroundStars, withAlpha, disk, glowDisk, arrow, label } from '../../lib/canvas';
-import { lesson, card } from './content';
+import type { MissionViewLayoutProps } from '../planner/MissionPlannerView';
 
 const COLORS = ['#fbbf24', '#5eead4', '#f472b6', '#7c9cff', '#fb923c', '#a78bfa', '#4ade80', '#f87171', '#e5e7eb', '#38bdf8'];
 
 function preset(id: string): NBodySystem {
   const b = (m: number, x: number, y: number, vx: number, vy: number) => ({ m, x, y, z: 0, vx, vy, vz: 0 });
   switch (id) {
-    case 'figure8': // Chenciner & Montgomery (2000); initial conditions from Simó
+    case 'figure8':
       return { G: 1, softening: 0, bodies: [b(1, 0.97000436, -0.24308753, 0.466203685, 0.43236573), b(1, -0.97000436, 0.24308753, 0.466203685, 0.43236573), b(1, 0, 0, -0.93240737, -0.86473146)] };
-    case 'pythagorean': // Burrau's problem: masses 3,4,5 at rest on a 3-4-5 triangle
+    case 'pythagorean':
       return { G: 1, softening: 0, bodies: [b(3, 1, 3, 0, 0), b(4, -2, -1, 0, 0), b(5, 1, -1, 0, 0)] };
     case 'binaryPlanet': {
-      // equal-mass circular binary (separation 1, each star v = m_other √(G/(M d)) = 0.5)
-      // + a circumbinary planet at r = 4 (stable beyond ~2.4 binary separations, Holman & Wiegert 1999)
       const s: NBodySystem = { G: 1, softening: 0, bodies: [b(0.5, -0.5, 0, 0, -0.5), b(0.5, 0.5, 0, 0, 0.5), b(1e-6, 4, 0, 0, 0.5)] };
       toCenterOfMass(s);
       return s;
     }
-    case 'sunJupiterSaturn': { // units: au, yr, M☉ → G = 4π²
+    case 'sunJupiterSaturn': {
       const G = 4 * Math.PI ** 2;
       const s: NBodySystem = { G, softening: 0, bodies: [b(1, 0, 0, 0, 0), b(1 / 1047.348, 5.2029, 0, 0, Math.sqrt(G / 5.2029)), b(1 / 3497.9, -9.5367, 0, 0, -Math.sqrt(G / 9.5367))] };
       toCenterOfMass(s);
@@ -35,21 +32,26 @@ function preset(id: string): NBodySystem {
       const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
       const bodies = Array.from({ length: 24 }, () => {
         const a = r() * 2 * Math.PI, rad = 0.3 + 2 * Math.sqrt(r());
-        const vt = 0.55 * Math.sqrt(rad) ;
+        const vt = 0.55 * Math.sqrt(rad);
         return b(0.04 + 0.08 * r(), rad * Math.cos(a), rad * Math.sin(a), -vt * Math.sin(a) * 0.6, vt * Math.cos(a) * 0.6);
       });
       const s: NBodySystem = { G: 1, softening: 0.08, bodies };
       toCenterOfMass(s);
       return s;
     }
-    default: // two-body ellipse
+    default:
       return (() => { const s: NBodySystem = { G: 1, softening: 0, bodies: [b(1, 0, 0, 0, 0), b(0.001, 1, 0, 0, 1.2)] }; toCenterOfMass(s); return s; })();
   }
 }
 
 const DEFAULT_STEP: Record<string, number> = { figure8: 0.002, pythagorean: 0.005, binaryPlanet: 0.005, sunJupiterSaturn: 0.002, cluster: 0.004, twobody: 0.002 };
 
-export default function NBodyModule() {
+interface Props {
+  registerTogglePlay: (fn: () => void) => void;
+  renderLayout: (p: MissionViewLayoutProps) => ReactNode;
+}
+
+export function NBodyView({ registerTogglePlay, renderLayout }: Props) {
   const { t, tx, lang } = useT();
   const pal = usePalette();
   const advanced = useLevelAtLeast('advanced');
@@ -70,6 +72,10 @@ export default function NBodyModule() {
   const zoom = useRef(1);
   const drag = useRef<{ x: number; y: number; cx: number; cy: number } | null>(null);
   const view = useRef({ cx: 0, cy: 0, sc: 1 });
+
+  useEffect(() => {
+    registerTogglePlay(() => setPlaying((x) => !x));
+  }, [registerTogglePlay]);
 
   const reset = (id = scene) => {
     sys.current = preset(id);
@@ -151,47 +157,52 @@ export default function NBodyModule() {
   const dL = Math.abs(angularMomentumZ(sys.current) - L0.current);
   const snap = cloneSystem(sys.current);
 
-  return (
-    <SimLayout
-      id="b4"
-      lesson={lesson}
-      card={card}
-      caption={<><span className="k">|ΔE/E₀| = {sci(dE, 3)}</span> · N = {snap.bodies.length} · {({ leapfrog: 'Leapfrog', yoshida4: 'Yoshida 4', rk4: 'RK4', dopri5: 'DOPRI5' } as Record<string, string>)[integ]}</>}
-      onReset={() => reset()}
-      onTogglePlay={() => setPlaying((x) => !x)}
-      timeline={<Timeline playing={playing} onToggle={() => setPlaying((x) => !x)} speed={speed} onSpeed={setSpeed} speeds={[0.25, 0.5, 1, 2, 4].map((v) => ({ value: v, label: `×${v}` }))} label={<>t = {fix(simT.current, 3, lang)}<small>{scene === 'sunJupiterSaturn' ? t('years') : 'G = 1'}</small></>} />}
-      panel={
-        <>
-          <Section title={t('secPresets')} dot="var(--grpB)">
-            <Select value={scene} onChange={(v) => { setScene(v); setH(DEFAULT_STEP[v] ?? 0.002); if (v === 'pythagorean') setInteg('dopri5'); else if (integ === 'dopri5') setInteg('yoshida4'); }} options={[
-              { value: 'figure8', label: tx({ vi: 'Hình số 8 (3 vật)', en: 'Figure eight (3 bodies)' }) },
-              { value: 'pythagorean', label: tx({ vi: 'Bài toán Pythagoras 3-4-5', en: 'Pythagorean 3-4-5 problem' }) },
-              { value: 'binaryPlanet', label: tx({ vi: 'Sao đôi + hành tinh', en: 'Binary + circumbinary planet' }) },
-              { value: 'sunJupiterSaturn', label: tx({ vi: 'Mặt Trời – Sao Mộc – Sao Thổ', en: 'Sun – Jupiter – Saturn' }) },
-              { value: 'cluster', label: tx({ vi: 'Cụm sao 24 vật (làm mềm)', en: '24-body cluster (softened)' }) },
-              { value: 'twobody', label: tx({ vi: 'Hai vật (kiểm tra)', en: 'Two bodies (check)' }) },
-            ]} />
-            <Select label={t('integrator')} value={integ} onChange={setInteg} options={[{ value: 'leapfrog', label: 'Leapfrog (2, symplectic)' }, { value: 'yoshida4', label: 'Yoshida (4, symplectic)' }, { value: 'rk4', label: 'Runge–Kutta 4 (non-symplectic)' }, { value: 'dopri5', label: tx({ vi: 'DOPRI5 (5(4), bước thích nghi)', en: 'DOPRI5 (5(4), adaptive step)' }) }]} />
-            {scene === 'pythagorean' && integ !== 'dopri5' && <div className="warn-box">{tx({ vi: 'Bài toán Pythagoras có các lần tiếp cận rất gần: với bước cố định, sai số năng lượng vượt 1 000 lần |E₀| và quỹ đạo không còn đúng. Hãy dùng DOPRI5.', en: 'The Pythagorean problem has very close encounters: with a fixed step the energy error exceeds 1,000 |E₀| and the orbit is wrong. Use DOPRI5.' })}</div>}
-            <Slider label={integ === 'dopri5' ? tx({ vi: 'Khoảng xuất kết quả h (bước thật tự co giãn)', en: 'Output interval h (actual step adapts)' }) : tx({ vi: 'Bước thời gian h', en: 'Time step h' })} value={h} min={1e-5} max={0.05} log step={1e-6} onChange={setH} display={sci(h, 2)} />
-            <Toggle label={tx({ vi: 'Vệt quỹ đạo', en: 'Trails' })} checked={trails} onChange={setTrails} />
-          </Section>
-          <Section title={t('secReadouts')}>
-            <Readouts>
-              <Readout k={tx({ vi: 'Số vật', en: 'Bodies' })} v={snap.bodies.length} />
-              <Readout k={tx({ vi: 'Năng lượng E', en: 'Energy E' })} v={fix(E, 6, lang)} />
-              <Readout wide k={`${t('energyDrift')} |ΔE/E₀|`} v={sci(dE, 3)} tone={dE < 1e-6 ? 'good' : dE < 1e-3 ? 'accent' : 'bad'} />
-              <Readout wide k={tx({ vi: 'Sai lệch mômen động lượng |ΔL|', en: 'Angular momentum error |ΔL|' })} v={sci(dL, 3)} />
-              {advanced && <Readout wide k={tx({ vi: 'Số lần tính lực mỗi bước', en: 'Force evaluations per step' })} v={integ === 'dopri5' ? tx({ vi: '6 × N² mỗi bước chấp nhận', en: '6 × N² per accepted step' }) : `${integ === 'rk4' ? 4 : integ === 'yoshida4' ? 3 : 1} × N²`} />}
-            </Readouts>
-            <ChartCard title={tx({ vi: 'Độ trôi năng lượng theo thời gian', en: 'Energy drift over time' })}>
-              <LineChart height={160} yLog xLabel="t" yLabel="|ΔE/E₀|" series={[{ data: drift.current.length ? drift.current : [[0, 1e-16]], color: integ === 'rk4' ? pal.danger : pal.ok }]} />
-            </ChartCard>
-          </Section>
-        </>
-      }
-    >
-      <canvas ref={canvasRef} style={{ touchAction: 'none', cursor: 'crosshair' }} role="img" aria-label="N-body" />
-    </SimLayout>
-  );
+  return renderLayout({
+    headTitle: tx({ vi: 'Sân chơi hấp dẫn (B4 · Sandbox N vật)', en: 'Gravity Sandbox (B4 · N-Body)' }),
+    headSubtitle: tx({ vi: 'Mọi vật hút nhau theo Newton; đồ thị bên phải theo dõi độ trôi năng lượng |ΔE/E₀|', en: 'Every body attracts every other; the chart tracks energy drift |ΔE/E₀|' }),
+    stage: <canvas ref={canvasRef} style={{ touchAction: 'none', cursor: 'crosshair' }} role="img" aria-label="N-body" />,
+    caption: <><span className="k">|ΔE/E₀| = {sci(dE, 3)}</span> · N = {snap.bodies.length} · {({ leapfrog: 'Leapfrog', yoshida4: 'Yoshida 4', rk4: 'RK4', dopri5: 'DOPRI5' } as Record<string, string>)[integ]}</>,
+    timeline: (
+      <Timeline
+        playing={playing}
+        onToggle={() => setPlaying((x) => !x)}
+        speed={speed}
+        onSpeed={setSpeed}
+        speeds={[0.25, 0.5, 1, 2, 4].map((v) => ({ value: v, label: `×${v}` }))}
+        label={<>t = {fix(simT.current, 3, lang)}<small>{scene === 'sunJupiterSaturn' ? t('years') : 'G = 1'}</small></>}
+      >
+        <button className="btn small" onClick={() => reset()}>↺ {t('reset')}</button>
+      </Timeline>
+    ),
+    panel: (
+      <>
+        <Section title={t('secPresets')} dot="var(--grpB)">
+          <Select value={scene} onChange={(v) => { setScene(v); setH(DEFAULT_STEP[v] ?? 0.002); if (v === 'pythagorean') setInteg('dopri5'); else if (integ === 'dopri5') setInteg('yoshida4'); }} options={[
+            { value: 'figure8', label: tx({ vi: 'Hình số 8 (3 vật)', en: 'Figure eight (3 bodies)' }) },
+            { value: 'pythagorean', label: tx({ vi: 'Bài toán Pythagoras 3-4-5', en: 'Pythagorean 3-4-5 problem' }) },
+            { value: 'binaryPlanet', label: tx({ vi: 'Sao đôi + hành tinh', en: 'Binary + circumbinary planet' }) },
+            { value: 'sunJupiterSaturn', label: tx({ vi: 'Mặt Trời – Sao Mộc – Sao Thổ', en: 'Sun – Jupiter – Saturn' }) },
+            { value: 'cluster', label: tx({ vi: 'Cụm sao 24 vật (làm mềm)', en: '24-body cluster (softened)' }) },
+            { value: 'twobody', label: tx({ vi: 'Hai vật (kiểm tra)', en: 'Two bodies (check)' }) },
+          ]} />
+          <Select label={t('integrator')} value={integ} onChange={setInteg} options={[{ value: 'leapfrog', label: 'Leapfrog (2, symplectic)' }, { value: 'yoshida4', label: 'Yoshida (4, symplectic)' }, { value: 'rk4', label: 'Runge–Kutta 4 (non-symplectic)' }, { value: 'dopri5', label: tx({ vi: 'DOPRI5 (5(4), bước thích nghi)', en: 'DOPRI5 (5(4), adaptive step)' }) }]} />
+          {scene === 'pythagorean' && integ !== 'dopri5' && <div className="warn-box">{tx({ vi: 'Bài toán Pythagoras có các lần tiếp cận rất gần: với bước cố định, sai số năng lượng vượt 1 000 lần |E₀| và quỹ đạo không còn đúng. Hãy dùng DOPRI5.', en: 'The Pythagorean problem has very close encounters: with a fixed step the energy error exceeds 1,000 |E₀| and the orbit is wrong. Use DOPRI5.' })}</div>}
+          <Slider label={integ === 'dopri5' ? tx({ vi: 'Khoảng xuất kết quả h (bước thật tự co giãn)', en: 'Output interval h (actual step adapts)' }) : tx({ vi: 'Bước thời gian h', en: 'Time step h' })} value={h} min={1e-5} max={0.05} log step={1e-6} onChange={setH} display={sci(h, 2)} />
+          <Toggle label={tx({ vi: 'Vệt quỹ đạo', en: 'Trails' })} checked={trails} onChange={setTrails} />
+        </Section>
+        <Section title={t('secReadouts')}>
+          <Readouts>
+            <Readout k={tx({ vi: 'Số vật', en: 'Bodies' })} v={snap.bodies.length} />
+            <Readout k={tx({ vi: 'Năng lượng E', en: 'Energy E' })} v={fix(E, 6, lang)} />
+            <Readout wide k={`${t('energyDrift')} |ΔE/E₀|`} v={sci(dE, 3)} tone={dE < 1e-6 ? 'good' : dE < 1e-3 ? 'accent' : 'bad'} />
+            <Readout wide k={tx({ vi: 'Sai lệch mômen động lượng |ΔL|', en: 'Angular momentum error |ΔL|' })} v={sci(dL, 3)} />
+            {advanced && <Readout wide k={tx({ vi: 'Số lần tính lực mỗi bước', en: 'Force evaluations per step' })} v={integ === 'dopri5' ? tx({ vi: '6 × N² mỗi bước chấp nhận', en: '6 × N² per accepted step' }) : `${integ === 'rk4' ? 4 : integ === 'yoshida4' ? 3 : 1} × N²`} />}
+          </Readouts>
+          <ChartCard title={tx({ vi: 'Độ trôi năng lượng theo thời gian', en: 'Energy drift over time' })}>
+            <LineChart height={160} yLog xLabel="t" yLabel="|ΔE/E₀|" series={[{ data: drift.current.length ? drift.current : [[0, 1e-16]], color: integ === 'rk4' ? pal.danger : pal.ok }]} />
+          </ChartCard>
+        </Section>
+      </>
+    ),
+  });
 }

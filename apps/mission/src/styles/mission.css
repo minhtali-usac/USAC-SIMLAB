@@ -1,0 +1,476 @@
+/* ───────────────────────── USAC SimLab Mission layout & styles ───────────────────────── */
+.mission-shell {
+  min-height: 100dvh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mission-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  min-height: var(--header-h);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.mission-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mission-brand:hover { text-decoration: none; }
+.mission-brand img { width: 30px; height: 30px; object-fit: contain; }
+[data-theme='light'] .mission-brand img { filter: invert(1) drop-shadow(0 0 4px rgba(66, 85, 212, 0.3)); }
+.mission-brand-title { display: flex; flex-direction: column; line-height: 1.15; }
+.mission-brand-title small { font-size: 10.5px; color: var(--text-dim); font-weight: 600; }
+.mission-brand-title strong { font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; }
+
+.mission-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+}
+.mission-tabs::-webkit-scrollbar { display: none; }
+.mission-tabs button {
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.mission-tabs button:hover { color: var(--text); }
+.mission-tabs button[aria-selected='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.mission-header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mission-workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 410px;
+  gap: 10px;
+  padding: 10px;
+}
+.mission-workspace.panel-collapsed {
+  grid-template-columns: minmax(0, 1fr) 0px;
+  gap: 0;
+}
+.mission-workspace.panel-collapsed .mission-panel {
+  display: none;
+}
+
+.mission-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-solid);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.32);
+}
+.mission-stage:fullscreen { border-radius: 0; }
+
+.mission-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-solid);
+  flex-wrap: wrap;
+}
+.mission-stage-head h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.mission-stage-head p {
+  margin: 1px 0 0;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.mission-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--canvas-bg);
+  overflow: hidden;
+}
+.mission-viewport > canvas,
+.mission-viewport > .fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stage-overlay {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+.stage-overlay > * { pointer-events: auto; }
+.stage-overlay.tr { top: 10px; right: 10px; max-width: calc(100% - 20px); }
+.stage-overlay.bl { bottom: 10px; left: 10px; max-width: calc(100% - 20px); }
+
+.mission-stage-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 7px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--panel-solid);
+  font-size: 13px;
+}
+.mission-caption {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.mission-caption .k { color: var(--accent); }
+
+/* ───────────── Timeline ───────────── */
+.mission-timeline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--panel-solid) 92%, transparent);
+  flex-wrap: wrap;
+}
+.mission-timeline .play-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  padding: 0;
+}
+.mission-time-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.mission-time-label small {
+  color: var(--text-dim);
+  font-weight: 500;
+  font-family: var(--font);
+}
+.mission-timeline-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ───────────── Side panel ───────────── */
+.mission-panel {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 2px 10px 0;
+  min-width: 0;
+}
+.mission-panel-card {
+  background: var(--panel-solid);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  flex: none;
+  overflow: hidden;
+}
+
+/* ───────────── Multi-stage Mission Planner cards ───────────── */
+.stage-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.stage-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel-2);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.15s;
+}
+.stage-card.active {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+}
+.stage-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.stage-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.stage-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.stage-dv {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal);
+  text-align: right;
+  white-space: nowrap;
+}
+.stage-dv small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.dv-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+}
+.dv-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--border);
+}
+.dv-bar-seg {
+  height: 100%;
+  min-width: 2px;
+  transition: width 0.2s ease;
+}
+.dv-bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+.dv-bar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.dv-bar-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* ───────────── Porkchop worker panel ───────────── */
+.porkchop-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.porkchop-canvas-box {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--canvas-bg);
+}
+.porkchop-canvas-box canvas {
+  width: 100%;
+  height: 220px;
+  display: block;
+  cursor: crosshair;
+}
+.porkchop-status {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-family: var(--mono);
+  background: rgba(5, 7, 15, 0.78);
+  color: #d1d5db;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+.porkchop-hover {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+  min-height: 18px;
+}
+.porkchop-colorbar {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.porkchop-colorbar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+.porkchop-colorbar-note {
+  font-weight: 500;
+  color: var(--text-faint);
+}
+.porkchop-colorbar-track {
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+.porkchop-colorbar-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+}
+
+/* ───────────── Responsive (including 375 px mobile) ───────────── */
+@media (max-width: 960px) {
+  .mission-shell {
+    height: auto;
+    overflow: visible;
+  }
+  .mission-workspace,
+  .mission-workspace.panel-collapsed {
+    grid-template-columns: 1fr;
+    padding: 8px;
+    gap: 8px;
+  }
+  .mission-workspace.panel-collapsed .mission-panel {
+    display: flex;
+  }
+  .mission-stage {
+    min-height: 400px;
+    height: 60dvh;
+  }
+  .mission-panel {
+    overflow: visible;
+    padding: 0;
+  }
+  .mission-collapse-btn {
+    display: none !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .mission-header {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .mission-brand-title small { display: none; }
+  .mission-brand-title strong { font-size: 14px; }
+  .mission-tabs {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .mission-tabs button {
+    padding: 5px 9px;
+    font-size: 11.5px;
+  }
+  .mission-header-actions {
+    gap: 4px;
+  }
+  .mission-header-actions .icon-btn {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 7px;
+  }
+  .mission-header-actions .segmented button {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+  .mission-stage-head {
+    padding: 8px 10px;
+  }
+  .mission-stage-head p { display: none; }
+  .mission-timeline {
+    padding: 7px 8px;
+    gap: 6px;
+  }
+  .readouts {
+    grid-template-columns: 1fr;
+  }
+  .readout.wide {
+    grid-column: span 1;
+  }
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+  .mission-header, .mission-workspace, .scrim, .drawer-tabs, .drawer-head button, .no-print { display: none !important; }
+  .drawer { position: static; width: 100%; box-shadow: none; border: 0; animation: none; }
+  .drawer-body { overflow: visible; }
+}

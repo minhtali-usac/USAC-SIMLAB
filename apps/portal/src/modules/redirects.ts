@@ -16,12 +16,18 @@ export interface ResolvedRedirect {
 }
 
 /**
- * Per-module overrides for standalone lab apps (Gate 1+: Orrery owns E1, A3, F3).
+ * Per-module overrides for standalone lab apps:
+ *  - Gate 1: Orrery owns E1, A3, F3
+ *  - Gate 2: Mission owns B1, B2, B3, B4
  */
 const LAB_OVERRIDES: Partial<Record<string, RedirectTarget>> = {
   e1: { kind: 'external', url: './orrery/#/' },
   a3: { kind: 'external', url: './orrery/#/?view=moon' },
   f3: { kind: 'external', url: './orrery/#/?view=light' },
+  b1: { kind: 'external', url: './mission/#/?tab=kepler' },
+  b2: { kind: 'external', url: './mission/#/?tab=transfer' },
+  b3: { kind: 'external', url: './mission/#/?tab=cr3bp' },
+  b4: { kind: 'external', url: './mission/#/?tab=nbody' },
 };
 
 /**

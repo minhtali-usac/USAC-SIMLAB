@@ -3,17 +3,21 @@ import { parseHash } from '@usac/ui-kit';
 import { MODULES } from './registry';
 import { MODULE_REDIRECTS, resolveLegacyRedirect, type RedirectTarget } from './redirects';
 
-const ORRERY_EXPECTED: Record<string, string> = {
+const LAB_EXPECTED: Record<string, string> = {
   e1: './orrery/#/',
   a3: './orrery/#/?view=moon',
   f3: './orrery/#/?view=light',
+  b1: './mission/#/?tab=kepler',
+  b2: './mission/#/?tab=transfer',
+  b3: './mission/#/?tab=cr3bp',
+  b4: './mission/#/?tab=nbody',
 };
 
-describe('legacy module redirect table (Gate 0 + Gate 1 Orrery)', () => {
-  it('has a redirect entry for every id in registry.ts (Orrery for e1/a3/f3, portal for the rest)', () => {
+describe('legacy module redirect table (Gate 0 + Gate 1 Orrery + Gate 2 Mission)', () => {
+  it('has a redirect entry for every id in registry.ts (Orrery for e1/a3/f3, Mission for b1-b4, portal for the rest)', () => {
     for (const m of MODULES) {
-      if (m.id in ORRERY_EXPECTED) {
-        expect(MODULE_REDIRECTS[m.id]).toEqual({ kind: 'external', url: ORRERY_EXPECTED[m.id] });
+      if (m.id in LAB_EXPECTED) {
+        expect(MODULE_REDIRECTS[m.id]).toEqual({ kind: 'external', url: LAB_EXPECTED[m.id] });
       } else {
         expect(MODULE_REDIRECTS[m.id]).toEqual({ kind: 'portal', path: `/m/${m.id}` });
       }
@@ -26,8 +30,8 @@ describe('legacy module redirect table (Gate 0 + Gate 1 Orrery)', () => {
     (id) => {
       const qs = 'e=0.5&q=1.25&focus=mars&trail=true&label=hello%20world';
       const res = resolveLegacyRedirect(`#/${id}?${qs}`);
-      if (id in ORRERY_EXPECTED) {
-        const base = ORRERY_EXPECTED[id];
+      if (id in LAB_EXPECTED) {
+        const base = LAB_EXPECTED[id];
         const sep = base.includes('?') ? '&' : '?';
         expect(res).toEqual({
           id,
@@ -65,8 +69,8 @@ describe('legacy module redirect table (Gate 0 + Gate 1 Orrery)', () => {
     (id) => {
       const qs = 'a=1&b=2';
       const res = resolveLegacyRedirect(`#/m/${id}?${qs}`);
-      if (id in ORRERY_EXPECTED) {
-        const base = ORRERY_EXPECTED[id];
+      if (id in LAB_EXPECTED) {
+        const base = LAB_EXPECTED[id];
         const sep = base.includes('?') ? '&' : '?';
         expect(res).toEqual({
           id,
@@ -88,7 +92,13 @@ describe('legacy module redirect table (Gate 0 + Gate 1 Orrery)', () => {
   it('handles bare legacy links without query parameters and normalises case/trailing slash', () => {
     expect(resolveLegacyRedirect('#/b1')).toEqual({
       id: 'b1',
-      target: '#/m/b1',
+      target: './mission/#/?tab=kepler',
+      external: true,
+      changed: true,
+    });
+    expect(resolveLegacyRedirect('#/c1')).toEqual({
+      id: 'c1',
+      target: '#/m/c1',
       external: false,
       changed: true,
     });
@@ -133,6 +143,39 @@ describe('legacy module redirect table (Gate 0 + Gate 1 Orrery)', () => {
     });
   });
 
+  it('redirects real legacy B1, B2, B3 and B4 links to Mission preserving all state (including B2 view/mode)', () => {
+    expect(resolveLegacyRedirect('#/b1?preset=halley&areas=true&speed=60')).toEqual({
+      id: 'b1',
+      target: './mission/#/?tab=kepler&preset=halley&areas=true&speed=60',
+      external: true,
+      changed: true,
+    });
+    expect(resolveLegacyRedirect('#/m/b2?view=lambert&from=earth&to=mars&launch=2026-11-14&tof=270')).toEqual({
+      id: 'b2',
+      target: './mission/#/?tab=transfer&view=lambert&from=earth&to=mars&launch=2026-11-14&tof=270',
+      external: true,
+      changed: true,
+    });
+    expect(resolveLegacyRedirect('#/b2?view=ideal&mode=bi&from=earth&to=neptune&rb=3')).toEqual({
+      id: 'b2',
+      target: './mission/#/?tab=transfer&view=ideal&mode=bi&from=earth&to=neptune&rb=3',
+      external: true,
+      changed: true,
+    });
+    expect(resolveLegacyRedirect('#/b3?sys=sunJupiter&ic=l4&hmode=explore&cx=3.18')).toEqual({
+      id: 'b3',
+      target: './mission/#/?tab=cr3bp&sys=sunJupiter&ic=l4&hmode=explore&cx=3.18',
+      external: true,
+      changed: true,
+    });
+    expect(resolveLegacyRedirect('#/m/b4?scene=pythagorean&int=dopri5&h=0.005')).toEqual({
+      id: 'b4',
+      target: './mission/#/?tab=nbody&scene=pythagorean&int=dopri5&h=0.005',
+      external: true,
+      changed: true,
+    });
+  });
+
   it('ignores non-module routes and unknown ids', () => {
     expect(resolveLegacyRedirect('')).toBeNull();
     expect(resolveLegacyRedirect('#/')).toBeNull();
@@ -142,10 +185,10 @@ describe('legacy module redirect table (Gate 0 + Gate 1 Orrery)', () => {
     expect(resolveLegacyRedirect('#/m/b1/extra')).toBeNull();
   });
 
-  it('supports external lab targets while preserving query parameters (for Gate 1+)', () => {
+  it('supports custom external lab targets while preserving query parameters', () => {
     const customTable: Record<string, RedirectTarget> = {
       e1: { kind: 'external', url: './orrery/#/' },
-      b1: { kind: 'external', url: './mission/#/?mode=kepler' },
+      b1: { kind: 'external', url: './mission/#/?tab=kepler' },
     };
     expect(resolveLegacyRedirect('#/e1?jd=2460000&scale=true', customTable)).toEqual({
       id: 'e1',
@@ -161,7 +204,7 @@ describe('legacy module redirect table (Gate 0 + Gate 1 Orrery)', () => {
     });
     expect(resolveLegacyRedirect('#/b1?e=0.6', customTable)).toEqual({
       id: 'b1',
-      target: './mission/#/?mode=kepler&e=0.6',
+      target: './mission/#/?tab=kepler&e=0.6',
       external: true,
       changed: true,
     });

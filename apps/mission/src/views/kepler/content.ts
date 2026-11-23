@@ -1,4 +1,4 @@
-import type { Lesson, ModelCard } from '../types';
+import type { Lesson, ModelCard } from '@usac/ui-kit';
 
 export const lesson: Lesson = {
   objectives: {

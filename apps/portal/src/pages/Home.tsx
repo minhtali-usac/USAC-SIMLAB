@@ -110,7 +110,7 @@ export function Home() {
             })}
           </p>
           <div className="hero-cta">
-            <a className="btn primary" href="#/m/b1"><Icon name="play" />{t('startGolden')}</a>
+            <a className="btn primary" href="./mission/#/?tab=kepler"><Icon name="play" />{t('startGolden')}</a>
             <a className="btn" href="#catalog" onClick={(e) => { e.preventDefault(); document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' }); }}>{t('allModules')}<Icon name="arrowR" /></a>
           </div>
           <div className="hero-stats">
