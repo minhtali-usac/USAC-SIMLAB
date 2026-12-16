@@ -8,9 +8,9 @@ import {
 } from '@usac/sim-core';
 import { SimLayout } from '../../components/SimLayout';
 import { Section, Slider, Toggle, Readout, Readouts, Select, Segmented, Field, Tex, useT, fix, useParam, setParams, useLevelAtLeast } from '@usac/ui-kit';
-import { Timeline } from '../../components/Timeline';
-import { LineChart, ChartCard } from '../../components/LineChart';
-import { useAnimationFrame, usePalette } from '../../lib/hooks';
+import { Timeline } from '@usac/ui-kit';
+import { LineChart, ChartCard } from '@usac/ui-kit';
+import { useAnimationFrame, usePalette } from '@usac/ui-kit/hooks';
 import { LOCATIONS, localParts, dateKey, localToUtcMs, jdLocalMidnight, jdToLocalHHMM, tzLabel, todayKey, nowMinutes, pad2 } from '../../lib/astroTime';
 import { lesson, card } from './content';
 

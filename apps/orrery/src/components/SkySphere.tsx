@@ -27,7 +27,7 @@ function sceneToGalactic(): THREE.Matrix3 {
 }
 
 export function SkySphere({ radius = 1500, brightness = 0.55 }: { radius?: number; brightness?: number }) {
-  const tex = useLoader(THREE.TextureLoader, `${import.meta.env.BASE_URL}img/milkyway.jpg`);
+  const tex = useLoader(THREE.TextureLoader, `../img/milkyway.jpg`);
   tex.colorSpace = THREE.SRGBColorSpace;
   // no mipmaps: the longitude wrap at l = ±180° would otherwise pick the coarsest mip and draw a seam
   tex.generateMipmaps = false;

@@ -13,8 +13,8 @@ Từ chuyển động của Mặt Trời đến những hố đen bí ẩn, mỗ
 
 ![Giấy phép](https://img.shields.io/badge/giấy%20phép-GPL--2.0--or--later-blue)
 ![Mô phỏng](https://img.shields.io/badge/mô%20phỏng-21-orange)
-![Kiểm thử](https://img.shields.io/badge/kiểm%20thử-339%20đạt-brightgreen)
-![Báo cáo kiểm chứng](https://img.shields.io/badge/báo%20cáo%20kiểm%20chứng-19-brightgreen)
+![Kiểm thử](https://img.shields.io/badge/kiểm%20thử-490%20đạt-brightgreen)
+![Báo cáo kiểm chứng](https://img.shields.io/badge/báo%20cáo%20kiểm%20chứng-22-brightgreen)
 ![Ngôn ngữ](https://img.shields.io/badge/ngôn%20ngữ-Việt%20%C2%B7%20Anh-lightgrey)
 [![CI](https://github.com/minhtali-usac/USAC-SIMLAB/actions/workflows/ci.yml/badge.svg)](https://github.com/minhtali-usac/USAC-SIMLAB/actions/workflows/ci.yml)
 
@@ -41,13 +41,13 @@ Kéo, xoay, đổi tham số và thấy kết quả ngay. Mỗi mô-đun có bà
 <td width="25%" valign="top">
 
 **📐 Chính xác**<br>
-Vật lý chạy bằng số thực 64 bit trong một lõi riêng, có 288 phép kiểm thử đối chiếu nghiệm giải tích, định luật bảo toàn và dữ liệu tham chiếu.
+Vật lý chạy bằng số thực 64 bit trong một lõi riêng, có 400 phép kiểm thử đối chiếu nghiệm giải tích, định luật bảo toàn và dữ liệu tham chiếu.
 
 </td>
 <td width="25%" valign="top">
 
 **🔍 Minh bạch**<br>
-19 báo cáo kiểm chứng tái lập bằng một lệnh. Model Card của từng mô-đun ghi phương trình, giả định, miền hợp lệ, sai số và giới hạn.
+22 báo cáo kiểm chứng tái lập bằng một lệnh. Model Card của từng mô-đun ghi phương trình, giả định, miền hợp lệ, sai số và giới hạn.
 
 </td>
 <td width="25%" valign="top">
@@ -131,9 +131,9 @@ flowchart LR
       B["quỹ đạo, tương đối tính,<br/>vũ trụ học, sóng, sao"]
     end
     H[("JPL Horizons<br/>dữ liệu tham chiếu")] -. đối chiếu .-> core
-    core --> W["apps/web  -  React + three.js<br/>chỉ đọc kết quả và vẽ"]
+    core --> W["apps/*  -  React + three.js<br/>chỉ đọc kết quả và vẽ"]
     W --> U["trình duyệt<br/>PWA, song ngữ, chia sẻ bằng URL"]
-    core --> R["docs/validation<br/>19 báo cáo sai số tái lập được"]
+    core --> R["docs/validation<br/>22 báo cáo sai số tái lập được"]
 ```
 
 - **Vật lý chỉ nằm trong `packages/sim-core`**: hàm thuần, số thực 64 bit, chạy được trên Node, không phụ thuộc giao diện. Shader GPU chỉ dùng để vẽ, không phải nguồn của con số hiển thị.
@@ -149,9 +149,13 @@ packages/sim-core/   Vật lý thuần, có test và script kiểm chứng
   src/orbits         Kepler, Hohmann, Lambert, CR3BP, N vật
   src/relativity-*   Tương đối hẹp và rộng, thấu kính, GPS
   src/cosmology      Friedmann, khoảng cách, siêu tân tinh
-  test/              288 test và dữ liệu tham chiếu (test/fixtures)
-apps/web/            Vite + React + TypeScript + three.js (React Three Fiber)
-  src/modules/<id>/  Mỗi mô phỏng là một thư mục, tải lười
+  test/              400 test và dữ liệu tham chiếu (test/fixtures)
+packages/ui-kit/     Phần giao diện dùng chung: song ngữ, URL, điều khiển, Model Card, canvas, biểu đồ
+apps/portal/         Trang chủ và các mô-đun gọn (src/modules/<id>/)
+apps/orrery/         Lab Orrery: Hệ Mặt Trời, pha Mặt Trăng, nhật thực, thời gian ánh sáng (E1, A3, F3)
+apps/mission/        Lab Mission: quỹ đạo, porkchop, nhiệm vụ nhiều chặng (B1-B4, J2)
+apps/horizon/        Lab Horizon: hố đen Schwarzschild và Kerr (D2, D3, D4, D6)
+  docs/              Mỗi lab có BRIEF.md và ROADMAP.md riêng
 reference/           Script lấy dữ liệu Horizons và chuyển mã từ Celestia
 docs/                BRIEF.md (định hướng), AGENTS.md (quy ước), validation/ (báo cáo sai số)
 ```
@@ -163,9 +167,9 @@ Yêu cầu Node.js 24 (phiên bản CI dùng).
 ```bash
 npm install
 npm run dev          # mở http://localhost:5173
-npm test             # 339 test (288 vật lý + 51 giao diện)
-npm run typecheck    # TypeScript strict cho lõi và web
-npm run build        # bản tĩnh trong apps/web/dist, triển khai lên bất kỳ host tĩnh nào
+npm test             # 490 test (400 vật lý + 90 giao diện)
+npm run typecheck    # TypeScript strict cho lõi, ui-kit và cả bốn app
+npm run build        # bản tĩnh của portal và ba lab trong apps/portal/dist, triển khai lên bất kỳ host tĩnh nào
 npm run validate     # tạo lại mọi báo cáo kiểm chứng trong docs/validation
 npm run validate:e1  # riêng báo cáo của Hệ Mặt Trời 3D (VSOP87 và vệ tinh)
 ```

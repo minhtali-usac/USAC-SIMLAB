@@ -79,8 +79,8 @@ export const card: ModelCard = {
     'E = y\\sin 2L_0 - 2e\\sin M + 4ey\\sin M\\cos 2L_0 - \\tfrac12 y^2\\sin 4L_0 - \\tfrac54 e^2\\sin 2M',
   ],
   assumptions: {
-    vi: ['UT1 ≈ UTC (|UT1 − UTC| < 0,9 s); ΔT = TT − UT nội suy từ bảng quan trắc 1900–2025 (Espenak & Meeus / IERS), giữ 69,2 s sau 2025.', 'Khúc xạ khí quyển chuẩn (Sæmundsson, 1010 hPa, 10 °C).', 'Mặt đất phẳng, độ cao người quan sát = 0.', 'Múi giờ cố định do người dùng chọn (không tự đổi giờ mùa hè).'],
-    en: ['UT1 ≈ UTC (|UT1 − UTC| < 0.9 s); ΔT = TT − UT interpolated from observed values 1900–2025 (Espenak & Meeus / IERS), held at 69.2 s after 2025.', 'Standard refraction (Sæmundsson, 1010 hPa, 10 °C).', 'Flat horizon, observer at sea level.', 'Fixed user-chosen UTC offset (no automatic DST).'],
+    vi: ['UT1 ≈ UTC (|UT1 − UTC| < 0,9 s); ΔT = TT − UT nội suy từ bảng quan trắc 1900–2025 (Espenak & Meeus / IERS). Sau 2025, ΔT là dự báo: giữ 69,2 s tới 2027, tăng đều tới 93 s vào năm 2050, rồi theo đa thức Espenak & Meeus tới 2150.', 'Khúc xạ khí quyển chuẩn (Sæmundsson, 1010 hPa, 10 °C).', 'Mặt đất phẳng, độ cao người quan sát = 0.', 'Múi giờ cố định do người dùng chọn (không tự đổi giờ mùa hè).'],
+    en: ['UT1 ≈ UTC (|UT1 − UTC| < 0.9 s); ΔT = TT − UT interpolated from observed values 1900–2025 (Espenak & Meeus / IERS). After 2025 ΔT is a forecast: 69.2 s until 2027, rising steadily to 93 s in 2050, then the Espenak & Meeus polynomial to 2150.', 'Standard refraction (Sæmundsson, 1010 hPa, 10 °C).', 'Flat horizon, observer at sea level.', 'Fixed user-chosen UTC offset (no automatic DST).'],
   },
   validity: { vi: ['Năm 1950–2050 cho độ chính xác ~0,01°.', 'Mọi vĩ độ −90°…+90°, kể cả đêm/ngày địa cực.'], en: ['Years 1950–2050 for ~0.01° accuracy.', 'All latitudes −90°…+90°, including polar day/night.'] },
   errors: {

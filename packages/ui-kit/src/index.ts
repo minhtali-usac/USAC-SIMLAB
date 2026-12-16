@@ -10,3 +10,7 @@ export * from './components/Controls';
 export * from './components/Icon';
 export * from './components/FidelityBadge';
 export * from './components/ModelCardDialog';
+export * from './components/LessonDrawer';
+export * from './components/LineChart';
+export * from './components/Timeline';
+export * from './lib/assets';

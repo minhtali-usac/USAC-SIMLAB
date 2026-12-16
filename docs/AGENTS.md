@@ -11,11 +11,16 @@
 - Mọi phương trình mới phải kèm trích dẫn (sách hoặc bài báo) ở đầu file. Chỗ nào không chắc, ghi `TODO: cần xác minh`, không được đoán.
 - Viết test cùng lúc với code, trong `packages/sim-core/test/*.test.ts`. Test đối chiếu giá trị tham chiếu có nguồn hoặc golden vectors trong `reference/`.
 
-## 2. Giao diện nằm trong `apps/web`
+## 2. Giao diện nằm trong `apps/*`
+
+- `apps/portal` giữ trang chủ, About và các module lite. Ba lab `apps/orrery`, `apps/mission`, `apps/horizon` là app riêng, được build vào thư mục con của portal (`scripts/assemble-site.mjs`). Mỗi lab có `docs/BRIEF.md` và `docs/ROADMAP.md`.
+- `packages/ui-kit` chỉ chứa thứ đã lặp lại ở **ít nhất hai app**. `SimLayout` thuộc về portal, không đưa vào ui-kit.
+- Ảnh và texture chỉ có một bản, trong `apps/portal/public`. Gọi qua `assetUrl()` của ui-kit; lab dùng tiền tố `../`.
 
 - Module UI chỉ **đọc** kết quả từ `sim-core` rồi **vẽ**, không tự cài công thức vật lý.
-- Mỗi module là một thư mục `src/modules/<id>/` có `index.tsx` (export default), đi kèm `lesson: Lesson` và `card: ModelCard` (xem `modules/types.ts`). Đăng ký module trong `modules/registry.ts`.
-- Dùng khung chung `SimLayout`, gồm thanh công cụ, Bài học, Model Card, chia sẻ, chụp ảnh và toàn màn hình.
+- Trong portal, mỗi module là một thư mục `src/modules/<id>/` có `index.tsx` (export default), đi kèm `lesson: Lesson` và `card: ModelCard` (xem `modules/types.ts`). Đăng ký module trong `modules/registry.ts`.
+- Module của portal dùng khung chung `SimLayout`, gồm thanh công cụ, Bài học, Model Card, chia sẻ, chụp ảnh và toàn màn hình.
+- Link cũ của module đã chuyển sang lab được giữ trong `apps/portal/src/modules/redirects.ts`, có test.
 - Tham số mô phỏng đặt trong URL qua `useParam`, để link chia sẻ khôi phục đúng trạng thái.
 - Chuỗi hiển thị phải song ngữ: dùng `t('key')` cho UI chung (`i18n/ui.ts`) và `tx({ vi, en })` cho nội dung module.
 - Gắn nhãn độ trung thực A, B, C cho từng phần trong `card.parts`. Hình phóng đại hoặc không theo tỉ lệ phải có ghi chú `scale-note`.
@@ -28,7 +33,9 @@
 npm test           # test vật lý (Vitest)
 npm run typecheck  # tsc strict
 npm run dev        # Vite dev server
-npm run build      # bản tĩnh
+npm run build      # bản tĩnh của portal và ba lab
+npm run dev:orrery # hoặc dev:mission, dev:horizon
+npm run validate   # tạo lại báo cáo trong docs/validation
 ```
 
 ## 4. Tiêu chí hoàn thành một module (brief §13)

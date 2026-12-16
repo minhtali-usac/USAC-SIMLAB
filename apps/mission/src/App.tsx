@@ -11,8 +11,8 @@ import {
   useT,
   type Level,
 } from '@usac/ui-kit';
-import { useKeys } from './lib/hooks';
-import { LessonDrawer } from './components/LessonDrawer';
+import { useKeys } from '@usac/ui-kit/hooks';
+import { LessonDrawer } from '@usac/ui-kit';
 import { VIEW_BUNDLE } from './missionMeta';
 import { buildMissionTabHash, parseMissionTab, pickTabParams, type MissionTab } from './urlState';
 import { MissionPlannerView, type MissionViewLayoutProps } from './views/planner/MissionPlannerView';

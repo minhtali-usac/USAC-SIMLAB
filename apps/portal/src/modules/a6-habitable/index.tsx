@@ -5,9 +5,9 @@ import {
 } from '@usac/sim-core';
 import { SimLayout } from '../../components/SimLayout';
 import { Section, Slider, Readout, Readouts, Select, Segmented, useT, fix, fmt, useParam, type L } from '@usac/ui-kit';
-import { LineChart, ChartCard } from '../../components/LineChart';
-import { useCanvas2D, usePalette } from '../../lib/hooks';
-import { clear, drawBackgroundStars, withAlpha, label, disk, glowDisk } from '../../lib/canvas';
+import { LineChart, ChartCard } from '@usac/ui-kit';
+import { useCanvas2D, usePalette } from '@usac/ui-kit/hooks';
+import { clear, drawBackgroundStars, withAlpha, label, disk, glowDisk } from '@usac/ui-kit/canvas';
 import { lesson } from './lesson';
 import { card } from './card';
 

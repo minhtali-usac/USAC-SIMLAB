@@ -5,9 +5,9 @@ import * as THREE from 'three';
 import { C, jones, fields, intensity, photonEnergyEv, bandOf, wavelengthToRgb, EM_EXAMPLES, BAND_EDGES, type Polarisation, type Band } from '@usac/sim-core';
 import { SimLayout } from '../../components/SimLayout';
 import { Section, Slider, Readout, Readouts, Segmented, Toggle, Tex, useT, fix, fmt, sci, useParam, useLevelAtLeast, type L } from '@usac/ui-kit';
-import { Timeline } from '../../components/Timeline';
-import { useCanvas2D, usePalette } from '../../lib/hooks';
-import { label } from '../../lib/canvas';
+import { Timeline } from '@usac/ui-kit';
+import { useCanvas2D, usePalette } from '@usac/ui-kit/hooks';
+import { label } from '@usac/ui-kit/canvas';
 import { lesson, card } from './content';
 
 const NS = 72, LAMBDA_D = 4, ZL = 3 * LAMBDA_D; // samples, displayed wavelength, displayed length

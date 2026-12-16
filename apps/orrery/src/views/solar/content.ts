@@ -149,8 +149,8 @@ export const card: ModelCard = {
       title: { vi: '4. Hướng quay IAU', en: '4. IAU orientation' },
       tex: ['R_{\\rm body\\to eq}=R_z(\\alpha_0+90^\\circ)\\,R_x(90^\\circ-\\delta_0)\\,R_z(W)', '\\text{độ nghiêng}=\\angle(\\hat{\\mathbf z}_{\\rm spin},\\;\\mathbf r\\times\\mathbf v)'],
       body: {
-        vi: '$\\alpha_0,\\delta_0,W$ là các hàm của thời gian trong báo cáo IAU WGCCRE (2009, 2015). Với Trái Đất, $W=190{,}147^\\circ+360{,}9856235^\\circ\\,d$ theo UT1. Số hạng thế tục được giữ trong ±50 thế kỷ, như Celestia.',
-        en: '$\\alpha_0,\\delta_0,W$ are the functions of time in the IAU WGCCRE reports (2009, 2015). For the Earth, $W=190.147^\\circ+360.9856235^\\circ\\,d$ in UT1. Secular terms are clamped to ±50 centuries, as in Celestia.',
+        vi: '$\\alpha_0,\\delta_0,W$ là các hàm của thời gian trong báo cáo IAU WGCCRE (2009, 2015). Với Trái Đất, $W={\\rm GMST}-90^\\circ-0{,}641^\\circ\\,T$ theo UT1 (giờ sao của Meeus), vì hằng số $190{,}147^\\circ$ của IAU ứng với thời gian TDB. Số hạng thế tục được giữ trong ±50 thế kỷ, như Celestia.',
+        en: '$\\alpha_0,\\delta_0,W$ are the functions of time in the IAU WGCCRE reports (2009, 2015). For the Earth, $W={\\rm GMST}-90^\\circ-0.641^\\circ\\,T$ in UT1 (Meeus’ sidereal time), because the IAU constant $190.147^\\circ$ belongs to TDB. Secular terms are clamped to ±50 centuries, as in Celestia.',
       },
     },
     {

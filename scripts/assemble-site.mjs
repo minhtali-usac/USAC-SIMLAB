@@ -7,6 +7,7 @@ const portalDist = path.join(root, 'apps', 'portal', 'dist');
 const labs = [
   { name: 'Orrery', src: path.join(root, 'apps', 'orrery', 'dist'), dst: path.join(portalDist, 'orrery') },
   { name: 'Mission', src: path.join(root, 'apps', 'mission', 'dist'), dst: path.join(portalDist, 'mission') },
+  { name: 'Horizon', src: path.join(root, 'apps', 'horizon', 'dist'), dst: path.join(portalDist, 'horizon') },
 ];
 
 for (const lab of labs) {

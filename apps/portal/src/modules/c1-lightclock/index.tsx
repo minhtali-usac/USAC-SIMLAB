@@ -2,10 +2,10 @@ import { useMemo, useRef, useState } from 'react';
 import { gamma, rapidity, MUON_LIFETIME, C } from '@usac/sim-core';
 import { SimLayout } from '../../components/SimLayout';
 import { Section, Slider, Readout, Readouts, Tex, useT, fix, fmt, sci, useParam, useLevelAtLeast } from '@usac/ui-kit';
-import { Timeline } from '../../components/Timeline';
-import { LineChart, ChartCard } from '../../components/LineChart';
-import { useAnimationFrame, useCanvas2D, usePalette } from '../../lib/hooks';
-import { clear, withAlpha, label, glowDisk, disk } from '../../lib/canvas';
+import { Timeline } from '@usac/ui-kit';
+import { LineChart, ChartCard } from '@usac/ui-kit';
+import { useAnimationFrame, useCanvas2D, usePalette } from '@usac/ui-kit/hooks';
+import { clear, withAlpha, label, glowDisk, disk } from '@usac/ui-kit/canvas';
 import { lesson, card } from './content';
 
 export default function LightClockModule() {

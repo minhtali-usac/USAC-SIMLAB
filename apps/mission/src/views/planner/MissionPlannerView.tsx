@@ -31,12 +31,13 @@ import {
   useT,
   type L,
 } from '@usac/ui-kit';
-import { clear, disk, drawBackgroundStars, glowDisk, label, withAlpha } from '../../lib/canvas';
-import { drawGlobe, PLANET_TEX, type GlobeTex } from '../../lib/globe';
-import { useAnimationFrame, useCanvas2D, usePalette, usePointer } from '../../lib/hooks';
-import { downloadCsv } from '../../lib/csv';
-import { Timeline } from '../../components/Timeline';
+import { clear, disk, drawBackgroundStars, glowDisk, label, withAlpha } from '@usac/ui-kit/canvas';
+import { drawGlobe, PLANET_TEX, type GlobeTex } from '@usac/ui-kit/globe';
+import { useAnimationFrame, useCanvas2D, usePalette, usePointer } from '@usac/ui-kit/hooks';
+import { downloadCsv } from '@usac/ui-kit/csv';
+import { Timeline } from '@usac/ui-kit';
 import { PorkchopPanel } from '../../components/PorkchopPanel';
+import { PublishedComparison } from './PublishedComparison';
 import {
   missionStateToParams,
   parseMissionStateFromParams,
@@ -417,8 +418,8 @@ export function MissionPlannerView({ onSwitchTab, registerTogglePlay, renderLayo
 
           <div className="field-hint">
             {tx({
-              vi: 'Lưu ý: Δv trên là từ quỹ đạo đỗ tới quỹ đạo đích (chưa gồm phóng từ mặt đất lên LEO). TODO: cần xác minh — đối chiếu với số liệu Δv hậu bay công bố của một nhiệm vụ Sao Hoả cụ thể.',
-              en: 'Note: Δv above is from parking orbit to target orbit (excludes surface-to-LEO launch). TODO: needs verification — benchmark against published post-flight Δv of a specific Mars mission.',
+              vi: 'Lưu ý: Δv trên là từ quỹ đạo đỗ tới quỹ đạo đích (chưa gồm phóng từ mặt đất lên LEO).',
+              en: 'Note: Δv above is from parking orbit to target orbit (excludes surface-to-LEO launch).',
             })}
           </div>
         </Section>
@@ -433,8 +434,8 @@ export function MissionPlannerView({ onSwitchTab, registerTogglePlay, renderLayo
                   {tx({ vi: 'Quỹ đạo đỗ xuất phát', en: 'Departure Parking Orbit' })}
                 </span>
                 <span className="stage-dv">
-                  0,000 km/s
-                  <small>{tx({ vi: 'cộng dồn', en: 'cum.' })} 0,000</small>
+                  {fix(0, 3, lang)} km/s
+                  <small>{tx({ vi: 'cộng dồn', en: 'cum.' })} {fix(0, 3, lang)}</small>
                 </span>
               </div>
               <Select
@@ -616,6 +617,8 @@ export function MissionPlannerView({ onSwitchTab, registerTogglePlay, renderLayo
             }
           />
         </Section>
+
+        <PublishedComparison onLoad={updateState} />
 
         <Section title={tx({ vi: 'Động cơ & Tsiolkovsky', en: 'Propulsion & Tsiolkovsky' })} open={student}>
           <Slider

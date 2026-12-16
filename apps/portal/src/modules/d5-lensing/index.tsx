@@ -2,10 +2,10 @@ import { useMemo, useRef, useState } from 'react';
 import { einsteinAngle, imagePositions, imageMagnifications, totalMagnification, microlensU, lightDeflectionWeak, M_SUN, GM_SUN, R_SUN, PARSEC, AU, ARCSEC_PER_RAD } from '@usac/sim-core';
 import { SimLayout } from '../../components/SimLayout';
 import { Section, Slider, Readout, Readouts, Segmented, Toggle, Tex, useT, fix, fmt, useParam, useSettings, useLevelAtLeast } from '@usac/ui-kit';
-import { Timeline } from '../../components/Timeline';
-import { LineChart, ChartCard } from '../../components/LineChart';
-import { useAnimationFrame, useCanvas2D, usePalette, usePointer } from '../../lib/hooks';
-import { label } from '../../lib/canvas';
+import { Timeline } from '@usac/ui-kit';
+import { LineChart, ChartCard } from '@usac/ui-kit';
+import { useAnimationFrame, useCanvas2D, usePalette, usePointer } from '@usac/ui-kit/hooks';
+import { label } from '@usac/ui-kit/canvas';
 import { lesson, card } from './content';
 
 export default function LensingModule() {

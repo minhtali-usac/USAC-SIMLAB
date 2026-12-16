@@ -8,9 +8,9 @@ import {
   moonHorizontal, R_MOON, formatJdInScale, type TimeScale,
 } from '@usac/sim-core';
 import { Section, Readout, Readouts, Select, useT, fix, fmt, useParam, useLevelAtLeast } from '@usac/ui-kit';
-import { useAnimationFrame, useCanvas2D, usePalette, type Palette } from '../../lib/hooks';
-import { clear, drawBackgroundStars, withAlpha, label, disk, glowDisk, arrow, photoDisk } from '../../lib/canvas';
-import { drawGlobeMatrix, rotX, rotZ, matMul } from '../../lib/globe';
+import { useAnimationFrame, useCanvas2D, usePalette, type Palette } from '@usac/ui-kit/hooks';
+import { clear, drawBackgroundStars, withAlpha, label, disk, glowDisk, arrow, photoDisk } from '@usac/ui-kit/canvas';
+import { drawGlobeMatrix, rotX, rotZ, matMul } from '@usac/ui-kit/globe';
 import { LOCATIONS, localParts, dateKey, localToUtcMs, jdToLocalHHMM, tzLabel } from '../../lib/astroTime';
 import { TimeBar, TimePickerControls } from '../../components/TimeBar';
 

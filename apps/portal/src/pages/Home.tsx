@@ -5,7 +5,7 @@ import { MODULES, GROUPS } from '../modules/registry';
 import { Thumb } from '../components/Thumb';
 import { IMAGES } from '../modules/images';
 import { SiteFooter } from '../components/SiteFooter';
-import { useAnimationFrame, useCanvas2D, usePrefersReducedMotion } from '../lib/hooks';
+import { useAnimationFrame, useCanvas2D, usePrefersReducedMotion } from '@usac/ui-kit/hooks';
 
 /** Fixed, full-page decorative star field with gentle twinkle. */
 function StarBackdrop() {
@@ -88,7 +88,7 @@ function HeroOrbit() {
 }
 
 /** Number of automated tests in `npm test` (update when tests are added). */
-export const PHYSICS_TESTS = 288;
+export const PHYSICS_TESTS = 400;
 
 export function Home() {
   const { t, tx } = useT();

@@ -4,8 +4,8 @@ import {
   FidelityBadge, Icon, ModelCardDialog, Segmented, clearParams, parseHash, setParams, useHash, useSettings, useT,
   type Level,
 } from '@usac/ui-kit';
-import { useKeys } from './lib/hooks';
-import { LessonDrawer } from './components/LessonDrawer';
+import { useKeys } from '@usac/ui-kit/hooks';
+import { LessonDrawer } from '@usac/ui-kit';
 import { VIEW_BUNDLE, type OrreryView } from './orreryMeta';
 import { epochParamsForJd, resolveUrlClock } from './urlState';
 import { SolarView } from './views/solar/SolarView';
@@ -192,7 +192,7 @@ export function App() {
       <div className="orrery-shell">
         <header className="orrery-header">
           <a className="orrery-brand" href="../#/" title={tx({ vi: 'Về trang chủ USAC SimLab', en: 'Back to USAC SimLab Portal' })}>
-            <img src="./usac-logo.png" alt="" />
+            <img src="../usac-logo.png" alt="" />
             <span className="orrery-brand-title">
               <small>← USAC SimLab</small>
               <strong>Orrery</strong>

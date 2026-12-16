@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { stepNBody, totalEnergy, angularMomentumZ, toCenterOfMass, cloneSystem, type NBodySystem, type Integrator } from '@usac/sim-core';
 import { Section, Slider, Readout, Readouts, Select, Toggle, useT, fix, sci, useParam, useLevelAtLeast } from '@usac/ui-kit';
-import { Timeline } from '../../components/Timeline';
-import { LineChart, ChartCard } from '../../components/LineChart';
-import { useAnimationFrame, useCanvas2D, usePalette, usePointer } from '../../lib/hooks';
-import { clear, drawBackgroundStars, withAlpha, disk, glowDisk, arrow, label } from '../../lib/canvas';
+import { Timeline } from '@usac/ui-kit';
+import { LineChart, ChartCard } from '@usac/ui-kit';
+import { useAnimationFrame, useCanvas2D, usePalette, usePointer } from '@usac/ui-kit/hooks';
+import { clear, drawBackgroundStars, withAlpha, disk, glowDisk, arrow, label } from '@usac/ui-kit/canvas';
 import type { MissionViewLayoutProps } from '../planner/MissionPlannerView';
 
 const COLORS = ['#fbbf24', '#5eead4', '#f472b6', '#7c9cff', '#fb923c', '#a78bfa', '#4ade80', '#f87171', '#e5e7eb', '#38bdf8'];

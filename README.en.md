@@ -13,7 +13,7 @@ From the motion of the Sun to mysterious black holes, every simulation lets you 
 
 ![Licence](https://img.shields.io/badge/licence-GPL--2.0--or--later-blue)
 ![Simulations](https://img.shields.io/badge/simulations-21-orange)
-![Tests](https://img.shields.io/badge/tests-339%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-490%20passing-brightgreen)
 ![Validation reports](https://img.shields.io/badge/validation%20reports-19-brightgreen)
 ![Languages](https://img.shields.io/badge/languages-Vietnamese%20%C2%B7%20English-lightgrey)
 [![CI](https://github.com/minhtali-usac/USAC-SIMLAB/actions/workflows/ci.yml/badge.svg)](https://github.com/minhtali-usac/USAC-SIMLAB/actions/workflows/ci.yml)
@@ -41,13 +41,13 @@ Drag, rotate, change parameters and see the result at once. Every module has a l
 <td width="25%" valign="top">
 
 **📐 Accurate**<br>
-Physics runs in 64-bit floats in a dedicated core with 288 tests against analytic solutions, conservation laws and reference data.
+Physics runs in 64-bit floats in a dedicated core with 400 tests against analytic solutions, conservation laws and reference data.
 
 </td>
 <td width="25%" valign="top">
 
 **🔍 Transparent**<br>
-19 validation reports reproducible with one command. Each module's Model Card states equations, assumptions, validity range, error and limits.
+22 validation reports reproducible with one command. Each module's Model Card states equations, assumptions, validity range, error and limits.
 
 </td>
 <td width="25%" valign="top">
@@ -131,9 +131,9 @@ flowchart LR
       B["orbits, relativity,<br/>cosmology, waves, stars"]
     end
     H[("JPL Horizons<br/>reference data")] -. compared against .-> core
-    core --> W["apps/web  -  React + three.js<br/>reads results and draws"]
+    core --> W["apps/*  -  React + three.js<br/>reads results and draws"]
     W --> U["browser<br/>PWA, bilingual, shareable URLs"]
-    core --> R["docs/validation<br/>19 reproducible error reports"]
+    core --> R["docs/validation<br/>22 reproducible error reports"]
 ```
 
 - **Physics lives only in `packages/sim-core`**: pure functions, 64-bit floats, runnable on Node, independent of the UI. GPU shaders only draw; they are never the source of a displayed number.
@@ -149,9 +149,13 @@ packages/sim-core/   Pure physics with tests and validation scripts
   src/orbits         Kepler, Hohmann, Lambert, CR3BP, N-body
   src/relativity-*   Special and general relativity, lensing, GPS
   src/cosmology      Friedmann, distances, supernovae
-  test/              288 tests and reference data (test/fixtures)
-apps/web/            Vite + React + TypeScript + three.js (React Three Fiber)
-  src/modules/<id>/  One folder per simulation, lazy-loaded
+  test/              400 tests and reference data (test/fixtures)
+packages/ui-kit/     Shared interface parts: languages, URL state, controls, Model Card, canvas, charts
+apps/portal/         Home page and the compact modules (src/modules/<id>/)
+apps/orrery/         Orrery lab: Solar System, Moon phases, eclipses, light time (E1, A3, F3)
+apps/mission/        Mission lab: orbits, porkchop, multi-stage missions (B1-B4, J2)
+apps/horizon/        Horizon lab: Schwarzschild and Kerr black holes (D2, D3, D4, D6)
+  docs/              Each lab has its own BRIEF.md and ROADMAP.md
 reference/           Scripts that fetch Horizons data and port code from Celestia
 docs/                BRIEF.md (vision), AGENTS.md (conventions), validation/ (error reports)
 ```
@@ -163,9 +167,9 @@ Requires Node.js 24 (the version CI uses).
 ```bash
 npm install
 npm run dev          # opens http://localhost:5173
-npm test             # 339 tests (288 physics + 51 interface)
+npm test             # 490 tests (400 physics + 90 interface)
 npm run typecheck    # strict TypeScript for the core and the web app
-npm run build        # static site in apps/web/dist, deployable to any static host
+npm run build        # static site of the portal and three labs in apps/portal/dist, deployable to any static host
 npm run validate     # regenerate every validation report in docs/validation
 npm run validate:e1  # only the 3D Solar System report (VSOP87 and moons)
 ```

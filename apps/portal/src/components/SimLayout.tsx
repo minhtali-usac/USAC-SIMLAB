@@ -1,7 +1,7 @@
 import { MathText, mathify, useT, navigate, clearParams, Icon, FidelityBadge, ModelCardDialog, Section } from '@usac/ui-kit';
 import { Children, Fragment, isValidElement, useEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
-import { useKeys } from '../lib/hooks';
-import { LessonDrawer } from './LessonDrawer';
+import { useKeys } from '@usac/ui-kit/hooks';
+import { LessonDrawer } from '@usac/ui-kit';
 import type { Lesson, ModelCard } from '../modules/types';
 import { MODULES } from '../modules/registry';
 import { VIEW_META } from '../modules/viewMeta';

@@ -9,6 +9,10 @@
   "types": "src/index.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./hooks": "./src/lib/hooks.ts",
+    "./canvas": "./src/lib/canvas.ts",
+    "./globe": "./src/lib/globe.ts",
+    "./csv": "./src/lib/csv.ts",
     "./styles.css": "./src/styles/ui-kit.css"
   },
   "dependencies": {

@@ -11,10 +11,12 @@ const LAB_EXPECTED: Record<string, string> = {
   b2: './mission/#/?tab=transfer',
   b3: './mission/#/?tab=cr3bp',
   b4: './mission/#/?tab=nbody',
+  d2: './horizon/#/?tab=geodesics',
+  d3: './horizon/#/?tab=blackhole',
 };
 
-describe('legacy module redirect table (Gate 0 + Gate 1 Orrery + Gate 2 Mission)', () => {
-  it('has a redirect entry for every id in registry.ts (Orrery for e1/a3/f3, Mission for b1-b4, portal for the rest)', () => {
+describe('legacy module redirect table (Gate 0 + Gate 1 Orrery + Gate 2 Mission + Gate 3 Horizon)', () => {
+  it('has a redirect entry for every id in registry.ts (Orrery e1/a3/f3, Mission b1-b4, Horizon d2/d3, portal for the rest)', () => {
     for (const m of MODULES) {
       if (m.id in LAB_EXPECTED) {
         expect(MODULE_REDIRECTS[m.id]).toEqual({ kind: 'external', url: LAB_EXPECTED[m.id] });
@@ -171,6 +173,33 @@ describe('legacy module redirect table (Gate 0 + Gate 1 Orrery + Gate 2 Mission)
     expect(resolveLegacyRedirect('#/m/b4?scene=pythagorean&int=dopri5&h=0.005')).toEqual({
       id: 'b4',
       target: './mission/#/?tab=nbody&scene=pythagorean&int=dopri5&h=0.005',
+      external: true,
+      changed: true,
+    });
+  });
+
+  it('redirects real legacy D2 and D3 links to Horizon preserving all query parameters', () => {
+    expect(resolveLegacyRedirect('#/d2?mode=pe&p=12&e=0.6&n=6&newton=true')).toEqual({
+      id: 'd2',
+      target: './horizon/#/?tab=geodesics&mode=pe&p=12&e=0.6&n=6&newton=true',
+      external: true,
+      changed: true,
+    });
+    expect(resolveLegacyRedirect('#/m/d2?mode=launch&r0=7&v=0.44&clock=t')).toEqual({
+      id: 'd2',
+      target: './horizon/#/?tab=geodesics&mode=launch&r0=7&v=0.44&clock=t',
+      external: true,
+      changed: true,
+    });
+    expect(resolveLegacyRedirect('#/d3?incl=88&r=30&disk=true&bg=stars&mass=m87')).toEqual({
+      id: 'd3',
+      target: './horizon/#/?tab=blackhole&incl=88&r=30&disk=true&bg=stars&mass=m87',
+      external: true,
+      changed: true,
+    });
+    expect(resolveLegacyRedirect('#/m/d3?disk=false&bg=grid&r=25&incl=70')).toEqual({
+      id: 'd3',
+      target: './horizon/#/?tab=blackhole&disk=false&bg=grid&r=25&incl=70',
       external: true,
       changed: true,
     });

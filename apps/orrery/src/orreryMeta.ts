@@ -125,8 +125,8 @@ export const eventsCard: ModelCard = {
       fidelity: 'B',
       label: { vi: 'Mức B - Nhật thực và nguyệt thực (nón bóng hình học cầu)', en: 'Level B - Solar & lunar eclipses (spherical shadow cones)' },
       body: {
-        vi: 'Tính trực tiếp từ syzygy Meeus chương 49, vị trí Trái Đất VSOP87 và vị trí Mặt Trăng Meeus chương 47 bằng hình học nón bóng tối / nửa tối của các thiên thể hình cầu. Thời điểm cực đại khớp danh mục NASA trong vài phút.',
-        en: 'Computed directly from Meeus ch. 49 syzygies, VSOP87 Earth and Meeus ch. 47 Moon via spherical umbra/penumbra cone geometry. Greatest-eclipse instants match the NASA canon within a few minutes.',
+        vi: 'Tính trực tiếp từ syzygy Meeus chương 49, vị trí Trái Đất VSOP87 và vị trí Mặt Trăng Meeus chương 47 bằng hình học nón bóng tối / nửa tối của các thiên thể hình cầu. Thời điểm cực đại lệch dưới 30 giây so với danh mục NASA.',
+        en: 'Computed directly from Meeus ch. 49 syzygies, VSOP87 Earth and Meeus ch. 47 Moon via spherical umbra/penumbra cone geometry. Greatest-eclipse instants agree with the NASA catalogue to within 30 seconds.',
       },
     },
   ],
@@ -160,14 +160,14 @@ export const eventsCard: ModelCard = {
   ],
   assumptions: {
     vi: [
-      'Trái Đất và Mặt Trăng coi là hình cầu khi tính nón bóng (bỏ qua độ dẹt WGS84).',
-      'Nguyệt thực dùng nón bóng hình học thuần tuý, chưa cộng hệ số mở rộng khí quyển Danjon (+2% / +1/50).',
-      'Sau năm 2025, $\\Delta T$ được giữ ở 69,2 s (TODO: cần xác minh / cập nhật theo IERS Bulletin A).',
+      'Mặt Trăng là hình cầu bán kính trung bình, không xét núi và thung lũng ở rìa. Giờ địa phương tính với Trái Đất dẹt WGS84, mực nước biển.',
+      'Bóng Trái Đất trong nguyệt thực được mở rộng theo quy tắc Danjon như danh mục NASA.',
+      'Sau 2025, ΔT là dự báo: giữ 69,2 s tới 2027, tăng đều tới 93 s vào năm 2050, rồi theo đa thức Espenak & Meeus tới 2150.',
     ],
     en: [
-      'Earth and Moon are treated as spheres for shadow cones (WGS84 flattening omitted).',
-      'Lunar eclipses use pure geometric shadow cones without Danjon’s empirical +2% (+1/50) atmospheric enlargement.',
-      'After 2025, $\\Delta T$ is held at 69.2 s (TODO: needs verification / update from IERS Bulletin A).',
+      'The Moon is a sphere of mean radius, without limb mountains or valleys. Local times use the WGS84 ellipsoid at sea level.',
+      'Earth’s shadow in lunar eclipses is enlarged by Danjon’s rule, as in the NASA catalogue.',
+      'After 2025 ΔT is a forecast: 69.2 s until 2027, rising steadily to 93 s in 2050, then the Espenak & Meeus polynomial to 2150.',
     ],
   },
   validity: {
@@ -175,21 +175,33 @@ export const eventsCard: ModelCard = {
     en: ['Planets (VSOP87): 1800–2200.', 'Moon & eclipses: 1900–2100.'],
   },
   validationText: {
-    vi: 'Khoá trong `packages/sim-core/test/events.test.ts` và `timescales.test.ts`: khớp thời điểm cực đại của các nhật thực 14/10/2023 (hình khuyên), 8/4/2024 (toàn phần), 12/8/2026 (toàn phần) và nguyệt thực toàn phần 14/3/2025, 7/9/2025, 3/3/2026 trong vòng 5 phút; khớp ngày xung đối Sao Hoả (16/1/2025), Sao Thổ (21/9/2025), Sao Mộc (10/1/2026) và giao hội dưới Sao Kim (23/3/2025).',
-    en: 'Locked in `packages/sim-core/test/events.test.ts` and `timescales.test.ts`: reproduces greatest eclipse of 2023-10-14 (annular), 2024-04-08 (total), 2026-08-12 (total) and total lunar eclipses 2025-03-14, 2025-09-07, 2026-03-03 within 5 min; reproduces Mars (2025-01-16), Saturn (2025-09-21), Jupiter (2026-01-10) oppositions and Venus inferior conjunction (2025-03-23).',
+    vi: `Khoá trong \`packages/sim-core/test/local-eclipse.test.ts\`, \`events.test.ts\` và \`timescales.test.ts\`.
+
+- **Danh mục NASA:** 5 nhật thực và 6 nguyệt thực trong 2024–2070 lệch dưới 30 giây; độ lớn nguyệt thực lệch dưới 0,004.
+- **Giờ tại một nơi:** thời gian toàn phần trên đường trung tâm ngày 8/4/2024 và 11/4/2070 lệch 1–4 giây so với bảng NASA.
+- **Ly giác cực đại:** cả 7 lần của Sao Thuỷ và Sao Kim trong năm 2026 khớp Đài Thiên văn Quốc gia Nhật Bản (NAOJ) tới 1,5′.
+- **Xung đối, giao hội:** khớp ngày của Sao Hoả (16/1/2025), Sao Thổ (21/9/2025), Sao Mộc (10/1/2026), Sao Kim (23/3/2025) và lần Sao Mộc gặp Sao Thổ 21/12/2020.`,
+    en: `Locked in \`packages/sim-core/test/local-eclipse.test.ts\`, \`events.test.ts\` and \`timescales.test.ts\`.
+
+- **NASA catalogues:** 5 solar and 6 lunar eclipses in 2024–2070 agree within 30 seconds; lunar magnitudes within 0.004.
+- **Times at one place:** central-line totality on 2024-04-08 and 2070-04-11 differs by 1–4 seconds from the NASA tables.
+- **Greatest elongations:** all 7 of Mercury and Venus in 2026 match the National Astronomical Observatory of Japan (NAOJ) to 1.5′.
+- **Oppositions, conjunctions:** dates match for Mars (2025-01-16), Saturn (2025-09-21), Jupiter (2026-01-10), Venus (2025-03-23) and the Jupiter–Saturn meeting of 2020-12-21.`,
   },
   validation: { vi: [], en: [] },
   errors: { vi: [], en: [] },
   limitations: {
     vi: [
-      'TODO: cần xác minh — chưa tính phần tử Besselian và vùng nhìn thấy nhật thực tại từng địa phương trên mặt đất.',
-      'TODO: cần xác minh — chưa cộng hệ số mở rộng bóng khí quyển Danjon cho nguyệt thực, nên một số nguyệt thực nửa tối rất nông có thể khác danh mục NASA.',
-      'TODO: cần xác minh — chưa tính giao hội giữa hai hành tinh với nhau hoặc ly giác cực đại của hành tinh trong.',
+      '“Nhật thực kế tiếp ở Việt Nam” được dò tại 25 tỉnh lỵ và thành phố, không quét mọi điểm trên bản đồ. Một dải bóng hẹp đi giữa các điểm này có thể bị bỏ sót.',
+      'Rìa dải toàn phần có thể lệch vài km, vì không xét địa hình rìa Mặt Trăng. Ở sát rìa dải, đừng dùng kết quả này để chọn chỗ quan sát.',
+      'Càng xa hiện tại, giờ nhật thực càng phụ thuộc vào dự báo ΔT. Sai 10 giây ΔT làm bóng lệch khoảng 4 km về phía đông hoặc tây ở xích đạo.',
+      'Không xét thời tiết, địa hình và chiều cao của người quan sát.',
     ],
     en: [
-      'TODO: needs verification — Besselian elements and local ground visibility paths/contact times for solar eclipses are not yet implemented.',
-      'TODO: needs verification — Danjon’s empirical atmospheric shadow enlargement for lunar eclipses is omitted, so very shallow penumbral eclipses may differ from NASA tables.',
-      'TODO: needs verification — planet–planet conjunctions and greatest elongations of inferior planets are not yet computed.',
+      '“Next eclipse in Viet Nam” is searched at 25 cities, not at every point of the map. A narrow path between them could be missed.',
+      'The edge of the path of totality can be off by a few km, because the lunar limb profile is ignored. Do not use this to pick a site close to the edge.',
+      'The further ahead, the more eclipse times depend on the ΔT forecast. A 10-second error in ΔT moves the shadow about 4 km east or west at the equator.',
+      'Weather, terrain and observer height are not considered.',
     ],
   },
   references: [

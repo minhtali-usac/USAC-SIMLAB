@@ -18,7 +18,7 @@ import {
 import type { BodyFrame, SystemFrame } from './systemFrame';
 import { LOOK, SATURN_RINGS, type BodyId, type SurfaceLook } from './look';
 
-const texUrl = (name: string) => `${import.meta.env.BASE_URL}tex/${name}`;
+const texUrl = (name: string) => `../tex/${name}`;
 
 /** Texture loaded without suspending, so the body keeps updating (and stays in place) while it loads. */
 function useLazyTexture(name: string | undefined, opts: { mipmaps?: boolean } = {}): THREE.Texture | null {

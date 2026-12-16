@@ -2,8 +2,8 @@ import { useMemo } from 'react';
 import { BRIGHT_STARS, bvToTemperature, blackbodyCss, gamma, aberrateCos, gaussianRng, type Vec3, normalize, cross, dot } from '@usac/sim-core';
 import { SimLayout } from '../../components/SimLayout';
 import { Section, Slider, Readout, Readouts, Select, Toggle, Tex, useT, fix, fmt, useParam, useLevelAtLeast } from '@usac/ui-kit';
-import { useCanvas2D, usePalette } from '../../lib/hooks';
-import { clear, label } from '../../lib/canvas';
+import { useCanvas2D, usePalette } from '@usac/ui-kit/hooks';
+import { clear, label } from '@usac/ui-kit/canvas';
 import { lesson, card } from './content';
 
 const TARGETS: Record<string, { name: { vi: string; en: string }; ra: number; dec: number }> = {

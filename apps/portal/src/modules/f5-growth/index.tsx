@@ -3,10 +3,10 @@ import { PLANCK18_LSS, lptFields, slabParticles, depositCIC2D, smoothPeriodic2D,
 import { drawLogField, cmapCss } from '../../lib/colormap';
 import { SimLayout } from '../../components/SimLayout';
 import { Section, Slider, Readout, Readouts, Segmented, Tex, MathText, useT, fix, useParam, useLevelAtLeast, type L } from '@usac/ui-kit';
-import { Timeline } from '../../components/Timeline';
-import { LineChart, ChartCard } from '../../components/LineChart';
-import { useAnimationFrame, useCanvas2D, usePalette } from '../../lib/hooks';
-import { clear, label, withAlpha } from '../../lib/canvas';
+import { Timeline } from '@usac/ui-kit';
+import { LineChart, ChartCard } from '@usac/ui-kit';
+import { useAnimationFrame, useCanvas2D, usePalette } from '@usac/ui-kit/hooks';
+import { clear, label, withAlpha } from '@usac/ui-kit/canvas';
 import { lesson, card } from './content';
 
 const A0 = 0.02, A1 = 4;

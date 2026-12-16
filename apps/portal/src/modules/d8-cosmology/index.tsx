@@ -6,10 +6,10 @@ import {
 } from '@usac/sim-core';
 import { SimLayout } from '../../components/SimLayout';
 import { Section, Slider, Readout, Readouts, Select, Toggle, Tex, useT, fix, fmt, useParam, setParams, useLevelAtLeast, type L } from '@usac/ui-kit';
-import { Timeline } from '../../components/Timeline';
-import { LineChart, ChartCard } from '../../components/LineChart';
-import { useAnimationFrame, useCanvas2D, usePalette } from '../../lib/hooks';
-import { clear, label, disk, withAlpha } from '../../lib/canvas';
+import { Timeline } from '@usac/ui-kit';
+import { LineChart, ChartCard } from '@usac/ui-kit';
+import { useAnimationFrame, useCanvas2D, usePalette } from '@usac/ui-kit/hooks';
+import { clear, label, disk, withAlpha } from '@usac/ui-kit/canvas';
 import { drawContour } from '../../lib/contour';
 import { lesson, card } from './content';
 import { refF } from '../visibility';

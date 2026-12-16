@@ -165,19 +165,19 @@ export const card: ModelCard = {
     en: ['Parking and capture periapsis altitudes > 100 km; capture eccentricity 0 ≤ e₂ ≤ 0.95.', 'Lambert mode: 1800–2050, zero-revolution prograde.'],
   },
   validationText: {
-    vi: 'Khoá trong `packages/sim-core/test/mission-planner.test.ts` và `transfer-b2.test.ts`: chặng Hohmann Trái Đất–Sao Hoả khớp tuyệt đối B2 (`2,945 + 2,649 = 5,594 km/s`, `258,87 ngày`); bảo toàn năng lượng vis-viva tại cận điểm hyperbol thoát và bắt giữ tới $10^{-6}$ m²/s²; lưới porkchop 2026 tìm đúng vùng cực tiểu $C_3 \\approx 10{,}9$ km²/s².\n\nTODO: cần xác minh — đối chiếu tổng Δv patched-conic với báo cáo hậu bay chính thức của một nhiệm vụ Sao Hoả cụ thể (ví dụ MRO, MAVEN hoặc Perseverance).',
-    en: 'Locked in `packages/sim-core/test/mission-planner.test.ts` and `transfer-b2.test.ts`: the Earth–Mars Hohmann leg matches B2 exactly (`2.945 + 2.649 = 5.594 km/s`, `258.87 d`); hyperbolic departure and capture burns satisfy vis-viva energy conservation to $10^{-6}$ m²/s²; the 2026 porkchop grid recovers the $C_3 \\approx 10.9$ km²/s² basin.\n\nTODO: needs verification — benchmark patched-conic total Δv against a cited post-flight NASA Mars mission budget (e.g. MRO, MAVEN or Perseverance).',
+    vi: 'Khoá trong `packages/sim-core/test/mission-planner.test.ts` và `transfer-b2.test.ts`: chặng Hohmann Trái Đất–Sao Hoả khớp tuyệt đối B2 (`2,945 + 2,649 = 5,594 km/s`, `258,87 ngày`); bảo toàn năng lượng vis-viva tại cận điểm hyperbol thoát và bắt giữ tới $10^{-6}$ m²/s²; lưới porkchop phủ cả loại I và loại II.\n\n**So với số công bố** (cùng ngày phóng và ngày tới): sổ tay NASA/TM-2010-216764 cho kỳ 2026 ghi $C_3$ = 11,11 (loại I) và 9,144 km²/s² (loại II), mô hình này cho 11,12 và 9,14; vận tốc tới lệch không quá 2 m/s. Với Mars Reconnaissance Orbiter (quỹ đạo đầu 400 × 44 000 km, 35 giờ), bộ tài liệu báo chí của JPL ghi đốt hãm khoảng 1 000 m/s; mô hình cho giá trị trong vòng 10%.',
+    en: 'Locked in `packages/sim-core/test/mission-planner.test.ts` and `transfer-b2.test.ts`: the Earth–Mars Hohmann leg matches B2 exactly (`2.945 + 2.649 = 5.594 km/s`, `258.87 d`); hyperbolic departure and capture burns satisfy vis-viva energy conservation to $10^{-6}$ m²/s²; the porkchop grid covers both type I and type II.\n\n**Against published figures** (same launch and arrival dates): the handbook NASA/TM-2010-216764 gives $C_3$ = 11.11 (type I) and 9.144 km²/s² (type II) for 2026, this model 11.12 and 9.14; arrival speeds differ by at most 2 m/s. For Mars Reconnaissance Orbiter (first orbit 400 × 44,000 km, 35 h) the JPL press kit quotes a braking burn of about 1,000 m/s; the model is within 10%.',
   },
   validation: { vi: [], en: [] },
   errors: { vi: [], en: [] },
   limitations: {
     vi: [
       'Không có hỗ trợ hấp dẫn (gravity assist), lực đẩy thấp liên tục, hay tối ưu đa vòng.',
-      'TODO: cần xác minh — chưa có bảng đối chiếu Δv thực tế của các nhiệm vụ lịch sử đã công bố.',
+      'TODO: cần xác minh — số của MRO là số kế hoạch in trước khi tới Sao Hoả; chưa có Δv đo được sau khi đốt máy.',
     ],
     en: [
       'No gravity assists, low-thrust spirals or multi-revolution Lambert solutions.',
-      'TODO: needs verification — no benchmark table of published historical mission Δv budgets yet.',
+      'TODO: needs verification — the MRO figures are planned values printed before arrival; no measured post-burn Δv yet.',
     ],
   },
   references: [
@@ -185,5 +185,7 @@ export const card: ModelCard = {
     'Vallado, D. A. (2013). Fundamentals of Astrodynamics and Applications, 4th ed., §6.3, §12.4.',
     'Bate, R. R., Mueller, D. D. & White, J. E. (1971). Fundamentals of Astrodynamics. Dover.',
     'NASA Planetary Fact Sheet (NSSDCA); JPL DE430; Standish Table 1.',
+    'Burke, L. M., Falck, R. D. & McGuire, M. L. (2010). Interplanetary Mission Design Handbook: Earth-to-Mars Mission Opportunities 2026 to 2045, NASA/TM-2010-216764.',
+    'NASA/JPL (2006). Mars Reconnaissance Orbiter Arrival press kit.',
   ],
 };

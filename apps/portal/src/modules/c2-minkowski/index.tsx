@@ -2,8 +2,8 @@ import { useMemo, useRef, useState } from 'react';
 import { boost1D, gamma } from '@usac/sim-core';
 import { SimLayout } from '../../components/SimLayout';
 import { Section, Slider, Toggle, Readout, Readouts, Segmented, Tex, useT, fix, useParam, useLevelAtLeast } from '@usac/ui-kit';
-import { useCanvas2D, usePalette, usePointer } from '../../lib/hooks';
-import { clear, withAlpha, label, disk } from '../../lib/canvas';
+import { useCanvas2D, usePalette, usePointer } from '@usac/ui-kit/hooks';
+import { clear, withAlpha, label, disk } from '@usac/ui-kit/canvas';
 import { lesson, card } from './content';
 
 interface Ev { id: string; ct: number; x: number; color: string }

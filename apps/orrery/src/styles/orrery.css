@@ -322,6 +322,26 @@
   margin-top: auto;
 }
 
+.next-eclipse {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--panel-solid);
+  border: 1px solid var(--border-strong);
+}
+.next-eclipse-controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; }
+.next-eclipse-controls .field { min-width: 210px; margin: 0; }
+.next-eclipse-body { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: flex-start; }
+.next-eclipse-body > div { flex: 1 1 240px; }
+.next-eclipse-date { font-size: 24px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.next-eclipse-where { font-size: 13.5px; color: var(--text-dim); margin-top: 4px; }
+.next-eclipse-where strong { color: var(--text); }
+.next-eclipse-table { border-collapse: collapse; font-size: 12.5px; flex: 1 1 280px; }
+.next-eclipse-table th { text-align: left; font-weight: 500; color: var(--text-dim); padding: 3px 14px 3px 0; }
+.next-eclipse-table td { font-family: var(--mono); color: var(--text); padding: 3px 14px 3px 0; }
+
 /* ───────────── Responsive (including 375 px mobile) ───────────── */
 @media (max-width: 960px) {
   .orrery-shell {

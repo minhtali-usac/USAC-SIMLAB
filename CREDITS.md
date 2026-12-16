@@ -56,7 +56,7 @@ Mô-đun E1 chứa mã phái sinh từ **Celestia** (Bản quyền (C) 2001-nay,
 
 ## Ảnh thiên văn trên thẻ module
 
-Toàn bộ ảnh nằm trong `apps/web/public/img/`, lấy từ Wikimedia Commons. Tác giả và giấy phép được đọc trực tiếp từ siêu dữ liệu Commons (API `extmetadata`), không gõ tay. Với các ảnh CC BY và CC BY-SA, ghi công hiển thị ngay trên thẻ và trong trang Giới thiệu.
+Toàn bộ ảnh nằm trong `apps/portal/public/img/`, lấy từ Wikimedia Commons. Tác giả và giấy phép được đọc trực tiếp từ siêu dữ liệu Commons (API `extmetadata`), không gõ tay. Với các ảnh CC BY và CC BY-SA, ghi công hiển thị ngay trên thẻ và trong trang Giới thiệu.
 
 | Tệp | Tên gốc | Tác giả | Giấy phép | Nguồn |
 |---|---|---|---|---|
@@ -134,7 +134,7 @@ Bảy mô-đun F1–F6 và F8 được phát triển từ bộ công cụ **lss-
 
 ## Kết cấu bề mặt thiên thể 3D
 
-Các bản đồ bề mặt trong `apps/web/public/tex/` (Mặt Trời, tám hành tinh, Mặt Trăng, mây và mặt đêm Trái Đất, vành Sao Thổ) lấy từ **Solar System Scope** (solarsystemscope.com/textures), giấy phép **CC BY 4.0**, dựa trên dữ liệu NASA. Dùng trong E1, A3, B1, B2, B3, D1, F3.
+Các bản đồ bề mặt trong `apps/portal/public/tex/` (Mặt Trời, tám hành tinh, Mặt Trăng, mây và mặt đêm Trái Đất, vành Sao Thổ) lấy từ **Solar System Scope** (solarsystemscope.com/textures), giấy phép **CC BY 4.0**, dựa trên dữ liệu NASA. Dùng trong E1, A3, B1, B2, B3, D1, F3.
 
 ## Ảnh thẻ nhóm F
 

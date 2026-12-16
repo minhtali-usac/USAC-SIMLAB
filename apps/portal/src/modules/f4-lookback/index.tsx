@@ -5,8 +5,8 @@ import {
 } from '@usac/sim-core';
 import { SimLayout } from '../../components/SimLayout';
 import { Section, Slider, Readout, Readouts, Segmented, Tex, useT, fix, fmt, useParam, useLevelAtLeast, type L } from '@usac/ui-kit';
-import { useCanvas2D, usePalette } from '../../lib/hooks';
-import { clear, label, withAlpha, disk } from '../../lib/canvas';
+import { useCanvas2D, usePalette } from '@usac/ui-kit/hooks';
+import { clear, label, withAlpha, disk } from '@usac/ui-kit/canvas';
 import { lesson, card } from './content';
 
 const GLY_PER_MPC = 3.26156e-3; // 1 Mpc = 3.26156 million light-years

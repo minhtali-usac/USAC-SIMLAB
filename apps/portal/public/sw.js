@@ -4,7 +4,7 @@
 // Only successful responses are stored: a 404 cached once (e.g. while a deploy or a domain
 // change was propagating) would otherwise be served forever.
 // Bump CACHE whenever this policy changes - activation deletes every other cache.
-const CACHE = 'usac-simlab-v2';
+const CACHE = 'usac-simlab-v3';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './usac-logo.png'])));
@@ -36,7 +36,9 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (req.mode === 'navigate') {
-    e.respondWith(networkFirst(req, './index.html'));
+    // each lab is its own page in a sub-folder: fall back to that lab, never to the portal's page (its relative URLs would break)
+    const lab = url.pathname.match(/\/(orrery|mission|horizon)(?:\/|$)/);
+    e.respondWith(networkFirst(req, lab ? `./${lab[1]}/` : './index.html'));
     return;
   }
   const hashed = url.origin === location.origin && url.pathname.includes('/assets/');

@@ -7,9 +7,9 @@ import {
   FAR_TARGETS, formatJdInScale, type PlanetId, type TimeScale,
 } from '@usac/sim-core';
 import { Section, Readout, Readouts, Select, Toggle, Tex, useT, fix, fmt, sci, useParam, useLevelAtLeast, type L } from '@usac/ui-kit';
-import { useAnimationFrame, useCanvas2D, usePalette } from '../../lib/hooks';
-import { clear, label, withAlpha, disk, drawBackgroundStars } from '../../lib/canvas';
-import { drawGlobe, PLANET_TEX, type GlobeTex } from '../../lib/globe';
+import { useAnimationFrame, useCanvas2D, usePalette } from '@usac/ui-kit/hooks';
+import { clear, label, withAlpha, disk, drawBackgroundStars } from '@usac/ui-kit/canvas';
+import { drawGlobe, PLANET_TEX, type GlobeTex } from '@usac/ui-kit/globe';
 import { TimeBar, TimePickerControls } from '../../components/TimeBar';
 
 type SceneKind = 'moon' | 'inner' | 'outer' | 'stars' | 'galaxy';

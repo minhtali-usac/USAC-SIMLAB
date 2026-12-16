@@ -2,9 +2,9 @@ import { useMemo, useRef, useState } from 'react';
 import { C, GASES, CONDENSED, soundSpeedGas, lightSpeedIn, thunderDistance, mulberry32 } from '@usac/sim-core';
 import { SimLayout } from '../../components/SimLayout';
 import { Section, Slider, Readout, Readouts, Tex, useT, fix, fmt, sci, useParam, useLevelAtLeast, type L } from '@usac/ui-kit';
-import { Timeline } from '../../components/Timeline';
-import { useAnimationFrame, useCanvas2D, usePalette } from '../../lib/hooks';
-import { clear, label, withAlpha } from '../../lib/canvas';
+import { Timeline } from '@usac/ui-kit';
+import { useAnimationFrame, useCanvas2D, usePalette } from '@usac/ui-kit/hooks';
+import { clear, label, withAlpha } from '@usac/ui-kit/canvas';
 import { lesson, card } from './content';
 
 type Medium = 'air' | 'helium' | 'argon' | 'water' | 'steel' | 'vacuum';

@@ -8,12 +8,12 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Canvas } from '@react-three/fiber';
 import {
-  PLANETS, SATELLITES, SATELLITE_ERROR_DEG, SATELLITE_VALID_YEARS, planetState, modelDifferenceArcsec, stateToElements, MU_SUN_AU_DAY,
+  PLANETS, SATELLITES, SATELLITE_ERROR_DEG, SATELLITE_VALID_YEARS, planetState, modelDifferenceArcsec, stateToElements, MU_SUN_AU_DAY, VSOP87_MAX_ERROR_ARCSEC,
   iauOrientation, poleEcliptic, rotationPeriodHours, isRetrogradeRotator, satellitePosition, jdUtToTt, dateToJD, AU, C,
   type PlanetId, type SatelliteId, type TimeScale,
 } from '@usac/sim-core';
 import { Section, Readout, Readouts, Segmented, Toggle, useT, fix, fmt, useParam, useLevelAtLeast } from '@usac/ui-kit';
-import { useAnimationFrame } from '../../lib/hooks';
+import { useAnimationFrame } from '@usac/ui-kit/hooks';
 import { TimeBar, TimePickerControls } from '../../components/TimeBar';
 import { Scene } from './scene';
 import { NAMES, type BodyId } from './look';
@@ -190,8 +190,8 @@ export function SolarView({
             </>
           ) : (
             <>
-              <span className="k">{names[sel]}</span> · {fix(rSun, 3, lang)} au ·{' '}
-              {tx({ vi: 'ánh sáng từ Trái Đất', en: 'light from Earth' })} {sel === 'earth' ? '-' : `${fix(lightMin, 1, lang)} ${t('minutes')}`}
+              <span className="k">{names[sel]}</span> · {fix(rSun, 3, lang)} au
+              {sel !== 'earth' && <> · {tx({ vi: 'ánh sáng từ Trái Đất', en: 'light from Earth' })} {fix(lightMin, 1, lang)} {t('minutes')}</>}
             </>
           ),
         stage: (
@@ -364,6 +364,14 @@ export function SolarView({
                         unit={selPlanet === 'earth' ? '' : lightMin > 90 ? t('hours') : t('minutes')}
                       />
                       <Readout k={tx({ vi: 'Tốc độ quỹ đạo', en: 'Orbital speed' })} v={fix(speedKms, 3, lang)} unit="km/s" />
+                      {em === 'vsop87' && !outsidePlanets && (
+                        <Readout
+                          k={tx({ vi: 'Sai số vị trí lớn nhất', en: 'Largest position error' })}
+                          v={fix(VSOP87_MAX_ERROR_ARCSEC[selPlanet], 2, lang)}
+                          unit="″"
+                          frame={tx({ vi: 'so với JPL Horizons, 1800–2200', en: 'against JPL Horizons, 1800–2200' })}
+                        />
+                      )}
                       <Readout k={tx({ vi: 'Kinh độ hoàng đạo (nhật tâm)', en: 'Heliocentric ecliptic longitude' })} v={fix(lon, 3, lang)} unit="°" />
                       {selPlanet !== 'earth' && (
                         <Readout

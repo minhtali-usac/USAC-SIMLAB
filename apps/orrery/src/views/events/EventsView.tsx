@@ -4,7 +4,7 @@
  */
 import { useMemo, type ReactNode } from 'react';
 import {
-  AU, C, calendarToJd, findOrreryEvents, formatJdInScale, jdToCalendar,
+  AU, C, calendarToJd, findOrreryEvents, formatJdInScale, jdToCalendar, localLunarEclipse, localSolarEclipse,
   type OrreryEvent, type PlanetId, type TimeScale,
 } from '@usac/sim-core';
 import { Field, Readout, Readouts, Section, Segmented, Select, fix, useLevelAtLeast, useParam, useT, type L } from '@usac/ui-kit';
@@ -12,8 +12,9 @@ import { TimePickerControls } from '../../components/TimeBar';
 import { NAMES, type BodyId } from '../solar/look';
 import { fmtDuration } from '../light/LightView';
 import type { OrreryView } from '../../orreryMeta';
+import { LOCAL_KIND, NextEclipse, usePlace } from './NextEclipse';
 
-type EventFilter = 'all' | 'eclipse' | 'opposition' | 'conjunction';
+type EventFilter = 'all' | 'eclipse' | 'opposition' | 'conjunction' | 'elongation' | 'pair';
 
 const SOLAR_KIND: Record<string, L> = {
   total: { vi: 'Nhật thực toàn phần', en: 'Total solar eclipse' },
@@ -33,7 +34,15 @@ const PLANET_KIND: Record<string, L> = {
   conjunction: { vi: 'Giao hội với Mặt Trời', en: 'Solar conjunction' },
   inferior_conjunction: { vi: 'Giao hội dưới', en: 'Inferior conjunction' },
   superior_conjunction: { vi: 'Giao hội trên', en: 'Superior conjunction' },
+  greatest_elongation_east: { vi: 'Ly giác cực đại đông (nhìn buổi tối)', en: 'Greatest elongation east (evening)' },
+  greatest_elongation_west: { vi: 'Ly giác cực đại tây (nhìn buổi sáng)', en: 'Greatest elongation west (morning)' },
 };
+
+const groupOf = (ev: OrreryEvent): Exclude<EventFilter, 'all'> =>
+  ev.category === 'pair' ? 'pair'
+    : ev.category !== 'planet' ? 'eclipse'
+      : ev.kind === 'opposition' ? 'opposition'
+        : ev.kind.startsWith('greatest') ? 'elongation' : 'conjunction';
 
 export interface EventsViewProps {
   jdUt: number;
@@ -70,6 +79,8 @@ export function EventsView({
   const [filter, setFilter] = useParam<EventFilter>('ef', 'all');
   const [planetFilter, setPlanetFilter] = useParam<string>('ep', 'all');
 
+  const { sites } = usePlace();
+
   const allEvents = useMemo(() => {
     const start = calendarToJd(year, 1, 1, 0, 0, 0);
     const end = calendarToJd(year, 12, 31, 23, 59, 59);
@@ -78,26 +89,41 @@ export function EventsView({
 
   const filtered = useMemo(() => {
     return allEvents.filter((ev) => {
-      if (filter === 'eclipse' && ev.category === 'planet') return false;
-      if (filter === 'opposition' && (ev.category !== 'planet' || ev.kind !== 'opposition')) return false;
-      if (filter === 'conjunction' && (ev.category !== 'planet' || ev.kind === 'opposition')) return false;
+      const group = groupOf(ev);
+      if (filter !== 'all' && group !== filter) return false;
       if (planetFilter !== 'all') {
-        if (ev.category !== 'planet' || ev.planet !== planetFilter) return false;
+        if (ev.category === 'planet') return ev.planet === planetFilter;
+        return ev.category === 'pair' && (ev.planets as string[]).includes(planetFilter);
       }
       return true;
     });
   }, [allEvents, filter, planetFilter]);
 
   const counts = useMemo(() => {
-    let solar = 0, lunar = 0, opp = 0, conj = 0;
+    const n = { solar: 0, lunar: 0, opposition: 0, conjunction: 0, elongation: 0, pair: 0 };
     for (const e of allEvents) {
-      if (e.category === 'solar_eclipse') solar++;
-      else if (e.category === 'lunar_eclipse') lunar++;
-      else if (e.kind === 'opposition') opp++;
-      else conj++;
+      const g = groupOf(e);
+      if (g === 'eclipse') n[e.category === 'solar_eclipse' ? 'solar' : 'lunar']++;
+      else n[g]++;
     }
-    return { solar, lunar, opp, conj };
+    return n;
   }, [allEvents]);
+
+  /** One line on what the chosen place sees of an eclipse. */
+  const visibility = (ev: Extract<OrreryEvent, { category: 'solar_eclipse' | 'lunar_eclipse' }>): string => {
+    if (ev.category === 'lunar_eclipse') {
+      const site = sites.find((x) => x.id === 'hanoi') ?? sites[0];
+      const l = localLunarEclipse(ev, site);
+      return `${tx(site.name)}: ${tx(l.fullyVisible ? { vi: 'thấy trọn vẹn', en: 'fully visible' } : l.visible ? { vi: 'thấy một phần thời gian', en: 'visible for part of the time' } : { vi: 'không thấy', en: 'not visible' })}`;
+    }
+    let best: { name: string; kind: string; obs: number; mag: number } | null = null;
+    for (const s of sites) {
+      const v = localSolarEclipse(ev.jdUt, s)?.visibleMax;
+      if (v && (!best || v.magnitude > best.mag)) best = { name: tx(s.name), kind: tx(LOCAL_KIND[v.kind]), obs: v.obscuration, mag: v.magnitude };
+    }
+    if (!best) return `${sites.length > 1 ? tx({ vi: 'Việt Nam', en: 'Viet Nam' }) : tx(sites[0].name)}: ${tx({ vi: 'không thấy', en: 'not visible' })}`;
+    return `${best.name}: ${best.kind}, ${tx({ vi: 'che', en: 'covers' })} ${fix(best.obs * 100, best.obs < 0.1 ? 1 : 0, lang)}%`;
+  };
 
   const renderEventCard = (ev: OrreryEvent, idx: number) => {
     const f = formatJdInScale(ev.jdUt, scale, tz, scale === 'TT');
@@ -114,7 +140,7 @@ export function EventsView({
           <div className="event-card-meta">
             <span>γ = {fix(ev.gamma, 3, lang)}</span>
             {student && <span>JD {fix(scale === 'TT' ? f.jdTt : f.jdUt, 3, lang)}</span>}
-            <span>{tx({ vi: 'Vùng nhìn thấy địa phương: TODO (chưa có Besselian)', en: 'Local visibility path: TODO (no Besselian yet)' })}</span>
+            <span>{visibility(ev)}</span>
           </div>
           <div className="event-card-actions">
             <button className="btn small" onClick={() => onJumpToEvent('system', ev.jdUt, 'earth')}>
@@ -139,8 +165,9 @@ export function EventsView({
             {f.dateTimeStr} <span className="orrery-scale-badge">{f.scaleLabel}</span>
           </div>
           <div className="event-card-meta">
-            <span>{tx({ vi: 'Độ che umbra (hình học)', en: 'Umbral mag. (geom.)' })}: {fix(ev.umbralMagnitude, 2, lang)}</span>
-            <span>{tx({ vi: 'Nửa tối', en: 'Penumbral' })}: {fix(ev.penumbralMagnitude, 2, lang)}</span>
+            <span>{visibility(ev)}</span>
+            <span>{tx({ vi: 'Độ lớn bóng tối', en: 'Umbral mag.' })}: {fix(ev.umbralMagnitude, 2, lang)}</span>
+            <span>{tx({ vi: 'Độ lớn nửa tối', en: 'Penumbral mag.' })}: {fix(ev.penumbralMagnitude, 2, lang)}</span>
             {student && <span>JD {fix(scale === 'TT' ? f.jdTt : f.jdUt, 3, lang)}</span>}
           </div>
           <div className="event-card-actions">
@@ -150,6 +177,25 @@ export function EventsView({
             <button className="btn small" onClick={() => onJumpToEvent('moon', ev.jdUt)}>
               {tx({ vi: 'Xem Mặt Trăng', en: 'View Moon' })}
             </button>
+          </div>
+        </article>
+      );
+    }
+
+    if (ev.category === 'pair') {
+      return (
+        <article key={`pp-${idx}`} className="event-card planet">
+          <div className="event-card-head">
+            <span className="event-card-title">{tx(NAMES[ev.planets[0]])} – {tx(NAMES[ev.planets[1]])}</span>
+            <span className="chip">{fix(ev.separationDeg, 2, lang)}°</span>
+          </div>
+          <div className="event-card-time">{f.dateTimeStr} <span className="orrery-scale-badge">{f.scaleLabel}</span></div>
+          <div className="event-card-meta">
+            <span>{tx({ vi: 'Hai hành tinh giao hội', en: 'Planet conjunction' })}</span>
+            <span>{tx({ vi: 'Cách Mặt Trời', en: 'From the Sun' })} {fix(ev.elongationDeg, 0, lang)}°</span>
+          </div>
+          <div className="event-card-actions">
+            <button className="btn small" onClick={() => onJumpToEvent('system', ev.jdUt, ev.planets[1])}>{tx({ vi: 'Xem 3D', en: 'View in 3D' })}</button>
           </div>
         </article>
       );
@@ -193,11 +239,18 @@ export function EventsView({
         }),
         caption: (
           <>
-            <span className="k">{year}</span> · {counts.solar} {tx({ vi: 'nhật thực', en: 'solar eclipses' })} · {counts.lunar} {tx({ vi: 'nguyệt thực', en: 'lunar eclipses' })} · {counts.opp} {tx({ vi: 'xung đối', en: 'oppositions' })} · {counts.conj} {tx({ vi: 'giao hội', en: 'conjunctions' })}
+            <span className="k">{year}</span> · {counts.solar} {tx({ vi: 'nhật thực', en: 'solar eclipses' })} · {counts.lunar} {tx({ vi: 'nguyệt thực', en: 'lunar eclipses' })} · {counts.opposition} {tx({ vi: 'xung đối', en: 'oppositions' })} · {counts.conjunction} {tx({ vi: 'giao hội', en: 'conjunctions' })} · {counts.elongation} {tx({ vi: 'ly giác cực đại', en: 'greatest elongations' })} · {counts.pair} {tx({ vi: 'cặp hành tinh gần nhau', en: 'planet pairs' })}
           </>
         ),
         stage: (
           <div className="events-stage">
+            <NextEclipse
+              jdUt={jdUt}
+              scale={scale}
+              tz={tz}
+              onShow3d={(jd) => onJumpToEvent('system', jd, 'earth')}
+              onShowMoon={(jd) => onJumpToEvent('moon', jd)}
+            />
             <div className="events-toolbar">
               <button className="btn small" onClick={() => setYear(Math.max(1850, year - 1))} aria-label={tx({ vi: 'Năm trước', en: 'Previous year' })}>
                 ◀ {year - 1}
@@ -215,7 +268,9 @@ export function EventsView({
                   { value: 'all', label: tx({ vi: 'Tất cả', en: 'All' }) },
                   { value: 'eclipse', label: tx({ vi: 'Nhật/Nguyệt thực', en: 'Eclipses' }) },
                   { value: 'opposition', label: tx({ vi: 'Xung đối', en: 'Oppositions' }) },
-                  { value: 'conjunction', label: tx({ vi: 'Giao hội', en: 'Conjunctions' }) },
+                  { value: 'conjunction', label: tx({ vi: 'Giao hội Mặt Trời', en: 'Solar conjunctions' }) },
+                  { value: 'elongation', label: tx({ vi: 'Ly giác cực đại', en: 'Elongations' }) },
+                  { value: 'pair', label: tx({ vi: 'Hành tinh gần nhau', en: 'Planet pairs' }) },
                 ]}
               />
             </div>
@@ -228,8 +283,8 @@ export function EventsView({
 
             <div className="hint-box">
               {tx({
-                vi: 'Lưu ý khoa học: nhật thực dùng mô hình Trái Đất cầu (chưa tính phần tử Besselian / bản đồ vùng nhìn thấy địa phương — TODO: cần xác minh); nguyệt thực dùng nón bóng hình học thuần tuý (chưa cộng mở rộng khí quyển Danjon +2% — TODO: cần xác minh).',
-                en: 'Scientific note: solar eclipses use a spherical Earth (Besselian elements and local ground visibility paths are TODO: needs verification); lunar eclipses use pure geometric shadow cones without Danjon’s +2% atmospheric enlargement (TODO: needs verification).',
+                vi: 'Giờ và độ lớn khớp danh mục của NASA trong 30 giây và 0,004 (các kỳ 2024–2028). Loại nhật thực trên thẻ là loại nơi quan sát thuận lợi nhất trên Trái Đất thấy; dòng bên dưới là điều nơi bạn chọn thấy. Nguyệt thực dùng bóng mở rộng theo Danjon.',
+                en: 'Times and magnitudes agree with the NASA catalogues to 30 seconds and 0.004 (2024–2028 events). The type on a solar card is what the best place on Earth sees; the line below it is what your chosen place sees. Lunar eclipses use Danjon’s enlarged shadow.',
               })}
             </div>
           </div>
@@ -284,8 +339,10 @@ export function EventsView({
               <Readouts>
                 <Readout k={tx({ vi: 'Nhật thực', en: 'Solar eclipses' })} v={counts.solar} />
                 <Readout k={tx({ vi: 'Nguyệt thực', en: 'Lunar eclipses' })} v={counts.lunar} />
-                <Readout k={tx({ vi: 'Xung đối', en: 'Oppositions' })} v={counts.opp} />
-                <Readout k={tx({ vi: 'Giao hội Mặt Trời', en: 'Conjunctions' })} v={counts.conj} />
+                <Readout k={tx({ vi: 'Xung đối', en: 'Oppositions' })} v={counts.opposition} />
+                <Readout k={tx({ vi: 'Giao hội Mặt Trời', en: 'Conjunctions' })} v={counts.conjunction} />
+                <Readout k={tx({ vi: 'Ly giác cực đại', en: 'Elongations' })} v={counts.elongation} />
+                <Readout k={tx({ vi: 'Hành tinh gần nhau (≤ 3°)', en: 'Planet pairs (≤ 3°)' })} v={counts.pair} />
               </Readouts>
             </Section>
           </div>

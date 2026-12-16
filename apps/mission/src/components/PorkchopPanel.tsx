@@ -206,14 +206,23 @@ export function PorkchopPanel({
       ctx.stroke();
     }
 
-    // Optimum marker ★
-    const bx = ((bestI + 0.5) / grid.nd) * w;
-    const by = h - ((bestJ + 0.5) / grid.nt) * h;
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 13px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('★', bx, by);
+    // Optimum marker ★; on the C₃ and v∞,dep maps one per transfer type, labelled I and II
+    const mark = (i: number, j: number, text: string) => {
+      const bx = ((i + 0.5) / grid.nd) * w;
+      const by = h - ((j + 0.5) / grid.nt) * h;
+      ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.strokeStyle = 'rgba(0,0,0,0.65)';
+      ctx.lineWidth = 3;
+      ctx.strokeText(text, bx, by);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(text, bx, by);
+    };
+    if (metric === 'c3' || metric === 'vInfDep') {
+      if (grid.bestC3TypeI) mark(grid.bestC3TypeI.i, grid.bestC3TypeI.j, '★I');
+      if (grid.bestC3TypeII) mark(grid.bestC3TypeII.i, grid.bestC3TypeII.j, '★II');
+    } else mark(bestI, bestJ, '★');
   }, [grid, metric, scaleInfo, selectedJdDep, selectedTof]);
 
   const handleClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -241,7 +250,12 @@ export function PorkchopPanel({
     });
   };
 
-  const opt = metric === 'vInfTotal' ? grid?.bestTotal : grid?.bestC3;
+  const picks = !grid ? [] : metric === 'vInfTotal'
+    ? [{ opt: grid.bestTotal, name: tx({ vi: 'Σv∞ nhỏ nhất', en: 'Lowest Σv∞' }) }]
+    : [
+      { opt: grid.bestC3TypeI, name: tx({ vi: 'Loại I (dưới 180°)', en: 'Type I (under 180°)' }) },
+      { opt: grid.bestC3TypeII, name: tx({ vi: 'Loại II (trên 180°)', en: 'Type II (over 180°)' }) },
+    ];
 
   return (
     <div className="porkchop-wrap">
@@ -327,19 +341,16 @@ export function PorkchopPanel({
         ) : null}
       </div>
 
-      {opt && (
-        <div className="row" style={{ gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
-          <button
-            className="btn small"
-            onClick={() => onSelect(iso(opt.jdDep), Math.round(opt.tofDays))}
-          >
-            ★ {tx({ vi: 'Chọn cực tiểu', en: 'Pick minimum' })}: {iso(opt.jdDep)} ({Math.round(opt.tofDays)} {t('days')})
+      {picks.map(({ opt, name }) => opt && (
+        <div key={name} className="row" style={{ gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+          <button className="btn small" onClick={() => onSelect(iso(opt.jdDep), Math.round(opt.tofDays))}>
+            ★ {name}: {iso(opt.jdDep)} ({Math.round(opt.tofDays)} {t('days')})
           </button>
           <span className="field-hint" style={{ margin: 0 }}>
             C₃ = {fix(opt.c3, 2, lang)} km²/s² · Σv∞ = {fix(opt.vInfTotal, 2, lang)} km/s
           </span>
         </div>
-      )}
+      ))}
     </div>
   );
 }

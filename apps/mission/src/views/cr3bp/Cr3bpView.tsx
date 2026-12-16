@@ -3,12 +3,12 @@ import {
   lagrangePoints, omega, omegaGrad, jacobiConstant, cr3bpDeriv, dopri5, ROUTH_MU, hillGates, linearStability, cr3bpPreset, cr3bpUnits,
   AU, EARTH_MOON_DISTANCE, GM_SUN, GM_EARTH, GM_MOON, GM_JUPITER, type GateState,
 } from '@usac/sim-core';
-import { drawGlobe, type GlobeTex } from '../../lib/globe';
+import { drawGlobe, type GlobeTex } from '@usac/ui-kit/globe';
 import { Section, Slider, Toggle, Readout, Readouts, Select, Segmented, Tex, useT, fix, fmt, sci, useParam, useLevelAtLeast, type L } from '@usac/ui-kit';
-import { Timeline } from '../../components/Timeline';
-import { useAnimationFrame, useCanvas2D, usePalette, usePointer } from '../../lib/hooks';
-import { clear, withAlpha, label, disk, glowDisk, arrow, parseRgb } from '../../lib/canvas';
-import { downloadCsv } from '../../lib/csv';
+import { Timeline } from '@usac/ui-kit';
+import { useAnimationFrame, useCanvas2D, usePalette, usePointer } from '@usac/ui-kit/hooks';
+import { clear, withAlpha, label, disk, glowDisk, arrow, parseRgb } from '@usac/ui-kit/canvas';
+import { downloadCsv } from '@usac/ui-kit/csv';
 import type { MissionViewLayoutProps } from '../planner/MissionPlannerView';
 
 const SYSTEMS: Record<string, { mu: number; name: L; dKm: number; gm: number; m1: string; m2: string; tex?: [GlobeTex, GlobeTex] }> = {

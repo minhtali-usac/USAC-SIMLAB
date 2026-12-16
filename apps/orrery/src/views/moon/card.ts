@@ -73,7 +73,7 @@ export const card: ModelCard = {
   assumptions: {
     vi: [
       'Vị trí Mặt Trăng dùng chuỗi tính toán thiên văn rút gọn (Astronomical Almanac); kết quả có thể sai lệch so với niên giám hoặc lịch thiên văn tham chiếu.',
-      'ΔT = TT − UT1 được nội suy theo năm từ bảng giá trị quan sát (Espenak & Meeus; IERS) cho 1900–2025. Sau 2025, ΔT được giữ ở 69,2 s; đây chỉ là xấp xỉ vì ΔT tương lai không dự báo chính xác được.',
+      'ΔT = TT − UT1 được nội suy theo năm từ bảng giá trị quan sát (Espenak & Meeus; IERS) cho 1900–2025. Sau 2025, ΔT là dự báo: giữ 69,2 s tới 2027, tăng đều tới 93 s vào năm 2050, rồi theo đa thức Espenak & Meeus tới 2150. Đây chỉ là xấp xỉ vì không ai dự báo chính xác được ΔT.',
       'Trái Đất được coi là hình cầu khi hiệu chỉnh thị sai; khúc xạ là giá trị trung bình 34′ (không xét nhiệt độ, áp suất).',
       'Mô hình hình học giản lược không tái tạo đầy đủ độ nghiêng biểu kiến của ranh giới sáng – tối trong mọi góc nhìn.',
       'Hình minh họa được thiết kế để hỗ trợ nhận thức không gian và diễn giải pha, không nhằm thay thế ảnh quan sát hoặc dữ liệu thiên văn chuyên dụng.',
@@ -81,7 +81,7 @@ export const card: ModelCard = {
     ],
     en: [
       'The lunar position uses an abridged series (Astronomical Almanac); results may differ from almanacs or reference ephemerides.',
-      'ΔT = TT − UT1 is interpolated by year from observed values (Espenak & Meeus; IERS) for 1900–2025. After 2025 ΔT is held at 69.2 s - an approximation, as future ΔT cannot be predicted precisely.',
+      'ΔT = TT − UT1 is interpolated by year from observed values (Espenak & Meeus; IERS) for 1900–2025. After 2025 ΔT is a forecast: 69.2 s until 2027, rising steadily to 93 s in 2050, then the Espenak & Meeus polynomial to 2150. This is an approximation, as ΔT cannot be predicted precisely.',
       'Spherical Earth for the parallax correction; mean refraction of 34′ (no temperature/pressure dependence).',
       'The simplified geometry does not fully reproduce the apparent tilt of the terminator for every viewpoint.',
       'Illustrations support spatial understanding and phase interpretation; they do not replace observations or specialised astronomical data.',

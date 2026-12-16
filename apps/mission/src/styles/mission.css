@@ -172,45 +172,6 @@
 }
 .mission-caption .k { color: var(--accent); }
 
-/* ───────────── Timeline ───────────── */
-.mission-timeline {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-top: 1px solid var(--border);
-  background: color-mix(in srgb, var(--panel-solid) 92%, transparent);
-  flex-wrap: wrap;
-}
-.mission-timeline .play-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  padding: 0;
-}
-.mission-time-label {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  flex-wrap: wrap;
-  font-family: var(--mono);
-  font-size: 12.5px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.mission-time-label small {
-  color: var(--text-dim);
-  font-weight: 500;
-  font-family: var(--font);
-}
-.mission-timeline-right {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
 /* ───────────── Side panel ───────────── */
 .mission-panel {
   overflow-y: auto;
@@ -456,7 +417,7 @@
     padding: 8px 10px;
   }
   .mission-stage-head p { display: none; }
-  .mission-timeline {
+  .timeline {
     padding: 7px 8px;
     gap: 6px;
   }
@@ -474,3 +435,13 @@
   .drawer { position: static; width: 100%; box-shadow: none; border: 0; animation: none; }
   .drawer-body { overflow: visible; }
 }
+
+/* ───────────── Published-figures table ───────────── */
+.benchmark-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.benchmark-table th, .benchmark-table td { text-align: right; padding: 3px 4px; font-variant-numeric: tabular-nums; }
+.benchmark-table th:first-child, .benchmark-table td:first-child { text-align: left; }
+.benchmark-table thead th { color: var(--text-dim); font-weight: 500; }
+.benchmark-table tbody th { border-top: 1px solid var(--border); padding-top: 8px; font-weight: 600; }
+.benchmark-table tbody th small { display: block; color: var(--text-dim); font-weight: 400; }
+.benchmark-table tbody th .btn { float: right; margin-top: -20px; }
+.benchmark-table small { color: var(--text-dim); }
