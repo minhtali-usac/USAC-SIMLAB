@@ -1,0 +1,108 @@
+{
+  "generated": "2026-12-16T18:39:24.845Z",
+  "sources": [
+    "https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html",
+    "https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html",
+    "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2024Apr08Tpath.html",
+    "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2051/SE2070Apr11Tpath.html"
+  ],
+  "solar": [
+    {
+      "date": "2024-4-8",
+      "kind": "total",
+      "greatestErrS": 2.581559121608734,
+      "gammaErr": 0.0013863653901418638
+    },
+    {
+      "date": "2026-8-12",
+      "kind": "total",
+      "greatestErrS": -12.015464901924133,
+      "gammaErr": 0.0009549818518600484
+    },
+    {
+      "date": "2027-8-2",
+      "kind": "total",
+      "greatestErrS": -3.3378615975379944,
+      "gammaErr": 0.00031564748874463033
+    },
+    {
+      "date": "2028-7-22",
+      "kind": "total",
+      "greatestErrS": 9.074060618877411,
+      "gammaErr": -0.0011523088604553644
+    },
+    {
+      "date": "2070-4-11",
+      "kind": "total",
+      "greatestErrS": 8.489955961704254,
+      "gammaErr": -0.00011050323358213765
+    }
+  ],
+  "lunar": [
+    {
+      "date": "2024-3-25",
+      "kind": "penumbral",
+      "greatestErrS": -0.7767409086227417,
+      "penumbralMagErr": 0.0012882301275644048,
+      "umbralMagErr": 0.0013371710042726914
+    },
+    {
+      "date": "2024-9-18",
+      "kind": "partial",
+      "greatestErrS": 15.943989157676697,
+      "penumbralMagErr": -0.0030940823583478494,
+      "umbralMagErr": -0.003179573626970536
+    },
+    {
+      "date": "2025-3-14",
+      "kind": "total",
+      "greatestErrS": -0.3579944372177124,
+      "penumbralMagErr": 0.00008037138284455736,
+      "umbralMagErr": -0.00009115018048522217
+    },
+    {
+      "date": "2025-9-7",
+      "kind": "total",
+      "greatestErrS": -0.34656822681427,
+      "penumbralMagErr": 0.0005295013487400801,
+      "umbralMagErr": 0.0002879628880805285
+    },
+    {
+      "date": "2026-3-3",
+      "kind": "total",
+      "greatestErrS": 5.128759145736694,
+      "penumbralMagErr": 0.0009459817631674028,
+      "umbralMagErr": 0.0006807585354569046
+    },
+    {
+      "date": "2026-8-28",
+      "kind": "partial",
+      "greatestErrS": 5.554063618183136,
+      "penumbralMagErr": -0.0011597488904881992,
+      "umbralMagErr": -0.0013373435663345257
+    }
+  ],
+  "centralDuration": [
+    {
+      "date": "2024-4-8",
+      "lat": 25.485,
+      "lon": -103.94666666666667,
+      "nasaS": 268.2,
+      "modelS": 271.3974416255951
+    },
+    {
+      "date": "2024-4-8",
+      "lat": 31.72,
+      "lon": -97.37,
+      "nasaS": 263.7,
+      "modelS": 266.921666264534
+    },
+    {
+      "date": "2070-4-11",
+      "lat": 14.686666666666667,
+      "lon": 108.44,
+      "nasaS": 179.8,
+      "modelS": 183.73322188854218
+    }
+  ]
+}

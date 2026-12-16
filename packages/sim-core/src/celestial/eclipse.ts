@@ -4,7 +4,7 @@
  * The Sun and each occulter are discs on the sky with angular radii ρ_s and ρ_o whose centres are d apart; the hidden
  * fraction is the area of the intersection of the two discs divided by πρ_s² (a lens, two circular segments). The
  * small-angle planar approximation is excellent here (ρ ≲ 0.3°). Used by the 3D view's GLSL shaders (mirrored in
- * apps/web/src/lib/celestiaShaders.ts) and tested against the total solar eclipse of 8 April 2024.
+ * apps/orrery/src/lib/celestiaShaders.ts) and tested against the total solar eclipse of 8 April 2024.
  *
  * Celestia (src/celengine/shadermanager.cpp) uses a linear fall-off between umbra and penumbra instead; the exact
  * overlap is used here.

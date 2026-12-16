@@ -92,6 +92,31 @@ describe('B2 Lambert (universal variables)', () => {
   it('near Δθ = 180° with t = t_H, Lambert reproduces the Hohmann perihelion speed to 1e-8', () => {
     expect(Math.abs(validateTransfer(JD_START).lambertVsHohmann.relDiff)).toBeLessThan(1e-8);
   });
+  it('transfers beyond 180° (type II) also land on r₂ under independent propagation', () => {
+    const r1: [number, number, number] = [1, 0, 0];
+    for (const deg of [185, 200, 240, 300, 340]) {
+      const th = (deg * Math.PI) / 180;
+      const r2: [number, number, number] = [1.5 * Math.cos(th), 1.5 * Math.sin(th), 0.02];
+      for (const tof of [4, 6, 9]) {
+        const s = solveLambert(r1, r2, tof, 1, true);
+        expect(s, `Δθ = ${deg}°, t = ${tof}`).not.toBeNull();
+        expect(norm(sub(propagateTwoBody(r1, s!.v1, tof, 1), r2))).toBeLessThan(1e-6);
+      }
+    }
+  });
+  it('2026 Earth → Mars energy minima match NASA/TM-2010-216764 Table 2 on its own dates (C3 to 0.1 %, v∞ to 2 m/s)', () => {
+    // Mars opportunity 2026: type I 11.11, type II 9.144, type II minimum-arrival 9.646 km²/s² (solver MIDAS)
+    const jd = (y: number, m: number, d: number) => Date.UTC(y, m - 1, d) / 864e5 + 2440587.5;
+    const rows: [number, number, number, number][] = [
+      [jd(2026, 11, 14), jd(2027, 8, 9), 11.11, 2.915], [jd(2026, 10, 31), jd(2027, 8, 19), 9.144, 2.729],
+      [jd(2026, 11, 6), jd(2027, 9, 8), 9.646, 2.565],
+    ];
+    for (const [dep, arr, c3, vArr] of rows) {
+      const leg = lambertLeg('earth', 'mars', dep, arr - dep, MU_SUN_AU_DAY_B2)!;
+      expect(Math.abs(leg.c3 * KMS * KMS / c3 - 1)).toBeLessThan(1e-3);
+      expect(Math.abs(norm(leg.vInfArr) * KMS - vArr)).toBeLessThan(2e-3);
+    }
+  });
   it('real Earth → Mars leg: v∞ = v_sc − v_planet at both ends, C3 = |v∞,dep|², plausible 2026 minimum', () => {
     const leg = lambertLeg('earth', 'mars', 2461358.5, 270, MU_SUN_AU_DAY_B2)!;
     expect(leg.c3).toBeCloseTo(norm(sub(leg.v1, leg.vDepPlanet)) ** 2, 14);

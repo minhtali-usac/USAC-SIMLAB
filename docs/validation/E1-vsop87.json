@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T02:00:05.719Z",
+  "generated": "2026-12-16T18:27:12.450Z",
   "reference": "JPL Horizons DE441, heliocentric ecliptic J2000, 1000 epochs per range; wide range uses system barycentres for Mars…Neptune",
   "model": "VSOP87 (truncated, from Celestia 1.7.0)",
   "ranges": {
@@ -628,7 +628,7 @@
     "geocentreMaxArcsec": 0.6649181263874825,
     "geocentreRmsArcsec": 0.270865444521648,
     "barycentreMaxArcsec": 0.7110020245788997,
-    "barycentreRmsArcsec": 0.2650988507193818,
+    "barycentreRmsArcsec": 0.2650986841983819,
     "geocentreAsBarycentreMaxArcsec": 6.942630113293953
   }
 }

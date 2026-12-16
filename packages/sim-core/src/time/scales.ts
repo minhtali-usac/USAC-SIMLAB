@@ -5,7 +5,7 @@
  * - Meeus, J. (1998). Astronomical Algorithms, 2nd ed., Willmann-Bell, ch. 7 (pp. 60–63, Julian Day & calendar).
  * - IAU 1991 Resolution A4 / IAU 2000 Resolution B1.9: TT = UT1 + ΔT.
  * - Simplification: UT1 ≈ UTC (|UT1 − UTC| < 0.9 s per ITU-R TF.460) and ΔT interpolated from
- *   Espenak & Meeus / IERS observed values in `deltaTSeconds` (held at 69.2 s after 2025;
+ *   Espenak & Meeus / IERS observed values in `deltaTSeconds` (observed to 2027, then the Espenak & Meeus prediction;
  *   TODO: cần xác minh / update future ΔT from IERS Bulletin A).
  * - ISO 8601 fixed UTC offsets for local civil time: JD_local = JD_UTC + tzOffsetHours / 24.
  */

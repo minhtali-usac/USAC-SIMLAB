@@ -13,6 +13,7 @@
 import { DEG } from '../units/convert';
 import { JD_J2000 } from '../units/constants';
 import { OBLIQUITY_J2000_DEG } from '../units/constants';
+import { gmstDeg } from '../time/julian';
 import { IAU_ROTATION, type IauModel } from './iauRotationData';
 
 /** General precession in ecliptic longitude [deg] from J2000 to the date, T in Julian centuries (Meeus 1998, ch. 21). */
@@ -28,11 +29,17 @@ export interface Orientation {
   primeMeridianDeg: number;
 }
 
-/** IAU (2009) model of the Earth: α₀ = −0.641 T, δ₀ = 90° − 0.557 T, W = 190.147° + 360.9856235° d (UT1). */
+/**
+ * The Earth: IAU (2009) pole α₀ = −0.641 T, δ₀ = 90° − 0.557 T, and the prime meridian from sidereal time,
+ *     W = GMST(UT1) − 90° − z,   z = 0.641 T,
+ * because W is measured from the node of the equator of date on the J2000 equator, which lies 90° + z from the mean
+ * equinox of date (precession angles ζ ≈ z, Meeus ch. 21). The IAU expression W = 190.147° + 360.9856235° d takes d in
+ * TDB; fed with UT1 it leaves the globe 0.31° (34 km at the equator) too far west, which the 2024 eclipse path shows.
+ */
 const EARTH: IauModel = {
   rateDegPerDay: 360.9856235,
   pole: (d) => { const T = Math.max(-50, Math.min(50, d / 36525)); return [0 - 0.641 * T, 90 - 0.557 * T]; },
-  meridian: (d) => 190.147 + 360.9856235 * d,
+  meridian: (d) => gmstDeg(d + JD_J2000) - 90 - 0.641 * (d / 36525),
 };
 
 export type OrientedBody = 'earth' | keyof typeof IAU_ROTATION;

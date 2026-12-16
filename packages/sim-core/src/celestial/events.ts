@@ -12,15 +12,16 @@
  * - Physical radii: IAU 2015 Resolution B3 (`R_SUN`), NASA Fact Sheets (`R_EARTH_MEAN`, `R_MOON`),
  *   IAU 2012 Resolution B2 (`AU`).
  *
- * Known limitations / TODO: cần xác minh:
- * - Solar eclipses: spherical Earth model (`R_EARTH_MEAN`); WGS84 oblateness, Besselian elements, and
- *   local visibility footprints / contact times at an observer's site are NOT yet implemented (TODO: cần xác minh).
- * - Lunar eclipses: pure geometric umbra/penumbra shadow cones (no empirical Danjon +2% / +1/50
- *   atmospheric enlargement factor; TODO: cần xác minh whether to add Chauvenet/Danjon enlargement).
- *   Borderline penumbral eclipses may therefore differ slightly from NASA/Espenak canons.
- * - Planet–planet conjunctions and greatest elongations are not yet included (TODO: cần xác minh).
+ * Lunar shadow: Danjon's enlargement (1 % of the Moon's parallax), as in Espenak & Meeus, Five Millennium Canon of Lunar
+ * Eclipses (https://eclipse.gsfc.nasa.gov/LEcat5/shadow.html); magnitudes agree with that canon to 0.003 for 2024–2026 (test/local-eclipse.test.ts).
+ *
+ * Known limitations:
+ * - The eclipse KIND (total/annular/hybrid) uses a spherical Earth (`R_EARTH_MEAN`); local circumstances on the WGS84
+ *   ellipsoid are in ./localEclipse.ts.
+ * - Longitudes are J2000 ecliptic and geometric (no light time), so planetary instants differ from an almanac of
+ *   apparent places by minutes.
  */
-import { AU, R_EARTH_MEAN, R_MOON, R_SUN, SYNODIC_MONTH_DAYS } from '../units/constants';
+import { AU, C, R_EARTH, R_EARTH_MEAN, R_MOON, R_SUN, SECONDS_PER_DAY, SYNODIC_MONTH_DAYS } from '../units/constants';
 import { RAD, wrap180 } from '../units/convert';
 import { jdUtToTt } from '../time/julian';
 import { bisect } from '../math/roots';
@@ -34,13 +35,14 @@ import { satellitePosition } from '../ephemeris/satellites';
 const AU_KM = AU / 1000;
 const R_SUN_KM = R_SUN / 1000;
 const R_EARTH_KM = R_EARTH_MEAN / 1000;
+const R_EARTH_EQ_KM = R_EARTH / 1000;
 const R_MOON_KM = R_MOON / 1000;
 
 const norm = (v: Vec3) => Math.hypot(v[0], v[1], v[2]);
 const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 /** Golden-section minimisation of a unimodal scalar function f on [a, b] to tolerance tol. */
-function goldenMin(f: (x: number) => number, a: number, b: number, tol = 1e-7): { x: number; fx: number } {
+export function goldenMin(f: (x: number) => number, a: number, b: number, tol = 1e-7): { x: number; fx: number } {
   const phi = (Math.sqrt(5) - 1) / 2;
   let lo = a;
   let hi = b;
@@ -69,13 +71,14 @@ function goldenMin(f: (x: number) => number, a: number, b: number, tol = 1e-7): 
 
 // ── 1. Planetary oppositions & conjunctions ──────────────────────────────────────────────────────
 
-export type PlanetaryEventKind = 'opposition' | 'conjunction' | 'inferior_conjunction' | 'superior_conjunction';
+export type PlanetaryEventKind = 'opposition' | 'conjunction' | 'inferior_conjunction' | 'superior_conjunction'
+  | 'greatest_elongation_east' | 'greatest_elongation_west';
 
 export interface PlanetaryEvent {
   category: 'planet';
   kind: PlanetaryEventKind;
   planet: Exclude<PlanetId, 'earth'>;
-  /** Instant of exact geocentric ecliptic longitude alignment [JD UT]. */
+  /** Instant of exact geocentric ecliptic longitude alignment, or of greatest elongation [JD UT]. */
   jdUt: number;
   /** Earth–planet geometric distance at the event [au]. */
   distanceEarthAu: number;
@@ -180,6 +183,74 @@ export function findPlanetaryEvents(
   return events.sort((a, b) => a.jdUt - b.jdUt);
 }
 
+/**
+ * Greatest elongations of Mercury and Venus: maxima of the Sun–Earth–planet angle (Meeus ch. 36).
+ * East (planet's longitude ahead of the Sun) = evening sky; west = morning sky.
+ */
+export function findGreatestElongations(jdStartUt: number, jdEndUt: number, model: EphemerisModel = 'vsop87'): PlanetaryEvent[] {
+  const events: PlanetaryEvent[] = [];
+  for (const planet of ['mercury', 'venus'] as const) {
+    const step = SCAN_STEP_DAYS[planet];
+    const e = (jd: number) => geocentricPlanetVsSun(planet, jd, model).elongationDeg;
+    let f0 = e(jdStartUt - step), f1 = e(jdStartUt);
+    for (let t = jdStartUt; t < jdEndUt + step; t += step) {
+      const f2 = e(t + step);
+      if (f1 >= f0 && f1 > f2) {
+        const { x } = goldenMin((jd) => -e(jd), t - step, t + step, 1e-4);
+        const g = geocentricPlanetVsSun(planet, x, model);
+        // The outer conjunction side gives minima only, so every interior maximum is a greatest elongation.
+        if (x >= jdStartUt && x <= jdEndUt) {
+          events.push({
+            category: 'planet', planet, jdUt: x, distanceEarthAu: g.dGeo, elongationDeg: g.elongationDeg, latDeg: g.latDeg,
+            kind: wrap180(g.lonP - g.lonS) > 0 ? 'greatest_elongation_east' : 'greatest_elongation_west',
+          });
+        }
+      }
+      f0 = f1; f1 = f2;
+    }
+  }
+  return events.sort((a, b) => a.jdUt - b.jdUt);
+}
+
+export interface PlanetPairEvent {
+  category: 'pair';
+  planets: [Exclude<PlanetId, 'earth'>, Exclude<PlanetId, 'earth'>];
+  /** Instant of equal geocentric ecliptic longitude [JD UT]. */
+  jdUt: number;
+  /** Angular separation then [deg]. */
+  separationDeg: number;
+  /** Smaller of the two elongations from the Sun [deg]. */
+  elongationDeg: number;
+}
+
+const NAKED_EYE: Exclude<PlanetId, 'earth'>[] = ['mercury', 'venus', 'mars', 'jupiter', 'saturn'];
+
+/** Conjunctions in ecliptic longitude between two naked-eye planets that come within `maxSepDeg` of each other. */
+export function findPlanetConjunctions(
+  jdStartUt: number, jdEndUt: number, maxSepDeg = 3, model: EphemerisModel = 'vsop87',
+): PlanetPairEvent[] {
+  if (jdEndUt <= jdStartUt) return [];
+  const step = 2;
+  const n = Math.ceil((jdEndUt - jdStartUt) / step);
+  const jdAt = (i: number) => Math.min(jdStartUt + i * step, jdEndUt);
+  const lon = NAKED_EYE.map((p) => Array.from({ length: n + 1 }, (_, i) => geocentricPlanetVsSun(p, jdAt(i), model).lonP));
+  const events: PlanetPairEvent[] = [];
+  for (let a = 0; a < NAKED_EYE.length; a++) for (let b = a + 1; b < NAKED_EYE.length; b++) {
+    const diff = (jd: number) => wrap180(geocentricPlanetVsSun(NAKED_EYE[a], jd, model).lonP - geocentricPlanetVsSun(NAKED_EYE[b], jd, model).lonP);
+    for (let i = 0; i < n; i++) {
+      const f0 = wrap180(lon[a][i] - lon[b][i]), f1 = wrap180(lon[a][i + 1] - lon[b][i + 1]);
+      if (Math.abs(f0 - f1) > 90 || f0 * f1 > 0 || f1 === 0) continue;
+      const jd = bisect(diff, jdAt(i), jdAt(i + 1), 1e-6);
+      const ga = geocentricPlanetVsSun(NAKED_EYE[a], jd, model), gb = geocentricPlanetVsSun(NAKED_EYE[b], jd, model);
+      const separationDeg = Math.abs(ga.latDeg - gb.latDeg); // equal longitudes: the arc between them is along a meridian
+      if (separationDeg <= maxSepDeg) {
+        events.push({ category: 'pair', planets: [NAKED_EYE[a], NAKED_EYE[b]], jdUt: jd, separationDeg, elongationDeg: Math.min(ga.elongationDeg, gb.elongationDeg) });
+      }
+    }
+  }
+  return events.sort((x, y) => x.jdUt - y.jdUt);
+}
+
 // ── 2. Solar & lunar eclipses (geometric shadow-cone pipeline) ─────────────────────────────────
 
 export type SolarEclipseKind = 'total' | 'annular' | 'hybrid' | 'partial';
@@ -207,18 +278,24 @@ export interface LunarEclipseEvent {
   jdUt: number;
   /** Signed parameter γ (minimum Moon distance to shadow axis / R_Earth_mean; + = north). */
   gamma: number;
-  /** Pure geometric umbral magnitude (>1 total, >0 partial, ≤0 penumbral). */
+  /** Umbral magnitude with Danjon's shadow (>1 total, >0 partial, ≤0 penumbral). */
   umbralMagnitude: number;
-  /** Pure geometric penumbral magnitude (>0 indicates contact with penumbra). */
+  /** Penumbral magnitude with Danjon's shadow (>0 indicates contact with penumbra). */
   penumbralMagnitude: number;
 }
 
 export type EclipseEvent = SolarEclipseEvent | LunarEclipseEvent;
-export type OrreryEvent = PlanetaryEvent | EclipseEvent;
+export type OrreryEvent = PlanetaryEvent | PlanetPairEvent | EclipseEvent;
+
+/** Light time for 1 au [days]; the ±1.7 % change over the year shifts the Sun by under 0.4″. */
+const SUN_LIGHT_DAYS = AU / C / SECONDS_PER_DAY;
+/** At an exact syzygy the axis misses the Earth's centre by at most ~1.57 R⊕ (solar) or ~1.6 R⊕ (lunar) when an eclipse occurs. */
+const NO_ECLIPSE_KM = 2.0 * R_EARTH_KM;
 
 function solarAxisGeometry(jdUt: number) {
   const jdTt = jdUtToTt(jdUt);
-  const eAu = vsop87Heliocentric('earth', jdTt);
+  // The Sun is seen (and casts the shadow) from where it was one light time ago.
+  const eAu = vsop87Heliocentric('earth', jdTt - SUN_LIGHT_DAYS);
   const sunGeo: Vec3 = [-eAu[0] * AU_KM, -eAu[1] * AU_KM, -eAu[2] * AU_KM];
   const moonGeo = satellitePosition('moon', jdTt);
   // Vector from Sun to Moon
@@ -236,7 +313,7 @@ function solarAxisGeometry(jdUt: number) {
 
 function lunarAxisGeometry(jdUt: number) {
   const jdTt = jdUtToTt(jdUt);
-  const eAu = vsop87Heliocentric('earth', jdTt);
+  const eAu = vsop87Heliocentric('earth', jdTt - SUN_LIGHT_DAYS);
   const eKm: Vec3 = [eAu[0] * AU_KM, eAu[1] * AU_KM, eAu[2] * AU_KM];
   const dSe = norm(eKm);
   // Anti-solar shadow axis unit vector (Sun → Earth)
@@ -247,6 +324,23 @@ function lunarAxisGeometry(jdUt: number) {
   const dPerp = norm(perp);
   const sign = perp[2] >= 0 ? 1 : -1;
   return { dSe, s, dPerp, sign };
+}
+
+/**
+ * Penumbra and umbra radii of the Earth's shadow at the Moon's distance [km], with Danjon's rule
+ *   ρ_U = 1.01 π_M + π_S − σ_S,   ρ_P = 1.01 π_M + π_S + σ_S
+ * (π = equatorial horizontal parallax, σ_S = solar semidiameter; https://eclipse.gsfc.nasa.gov/LEcat5/shadow.html, eq. 1-5 and 1-6).
+ */
+function earthShadowRadii(g: { dSe: number; s: number }) {
+  const piM = Math.asin(R_EARTH_EQ_KM / g.s), piS = Math.asin(R_EARTH_EQ_KM / g.dSe), sigS = Math.asin(R_SUN_KM / g.dSe);
+  return { rP: g.s * Math.tan(1.01 * piM + piS + sigS), rU: g.s * Math.tan(1.01 * piM + piS - sigS) };
+}
+
+/** Moon against the Earth's shadow at an instant (used for contact times). */
+export function lunarShadowState(jdUt: number) {
+  const g = lunarAxisGeometry(jdUt);
+  const { rP, rU } = earthShadowRadii(g);
+  return { axisDistanceKm: g.dPerp, penumbraRadiusKm: rP, umbraRadiusKm: rU };
 }
 
 /**
@@ -262,7 +356,7 @@ export function findEclipses(jdStartUt: number, jdEndUt: number): EclipseEvent[]
   for (let k = kStart; k <= kEnd; k++) {
     // ── New Moon → Solar eclipse check ──
     const jdNm = phaseJdUt(k);
-    if (jdNm >= jdStartUt - 1 && jdNm <= jdEndUt + 1) {
+    if (jdNm >= jdStartUt - 1 && jdNm <= jdEndUt + 1 && solarAxisGeometry(jdNm).dPerp < NO_ECLIPSE_KM) {
       const { x: jdMax } = goldenMin((t) => solarAxisGeometry(t).dPerp, jdNm - 0.3, jdNm + 0.3, 1e-7);
       if (jdMax >= jdStartUt && jdMax <= jdEndUt) {
         const g = solarAxisGeometry(jdMax);
@@ -308,18 +402,11 @@ export function findEclipses(jdStartUt: number, jdEndUt: number): EclipseEvent[]
 
     // ── Full Moon → Lunar eclipse check ──
     const jdFm = phaseJdUt(k + 0.5);
-    if (jdFm >= jdStartUt - 1 && jdFm <= jdEndUt + 1) {
+    if (jdFm >= jdStartUt - 1 && jdFm <= jdEndUt + 1 && lunarAxisGeometry(jdFm).dPerp < NO_ECLIPSE_KM) {
       const { x: jdMax } = goldenMin((t) => lunarAxisGeometry(t).dPerp, jdFm - 0.3, jdFm + 0.3, 1e-7);
       if (jdMax >= jdStartUt && jdMax <= jdEndUt) {
         const g = lunarAxisGeometry(jdMax);
-        const sinF1 = (R_SUN_KM + R_EARTH_KM) / g.dSe;
-        const sinF2 = (R_SUN_KM - R_EARTH_KM) / g.dSe;
-        const tanF1 = sinF1 / Math.sqrt(1 - sinF1 * sinF1);
-        const tanF2 = sinF2 / Math.sqrt(1 - sinF2 * sinF2);
-        const lP = (g.dSe * R_EARTH_KM) / (R_SUN_KM + R_EARTH_KM);
-        const lU = (g.dSe * R_EARTH_KM) / (R_SUN_KM - R_EARTH_KM);
-        const rP = (lP + g.s) * tanF1;
-        const rU = (lU - g.s) * tanF2;
+        const { rP, rU } = earthShadowRadii(g);
 
         if (g.dPerp < rP + R_MOON_KM) {
           const umbralMagnitude = (rU + R_MOON_KM - g.dPerp) / (2 * R_MOON_KM);
@@ -341,8 +428,13 @@ export function findEclipses(jdStartUt: number, jdEndUt: number): EclipseEvent[]
   return events.sort((a, b) => a.jdUt - b.jdUt);
 }
 
-/** Combined chronologically sorted event calendar (eclipses + planetary oppositions/conjunctions). */
+/** Combined chronological calendar: eclipses, oppositions, solar conjunctions, greatest elongations, planet pairs. */
 export function findOrreryEvents(jdStartUt: number, jdEndUt: number, model: EphemerisModel = 'vsop87'): OrreryEvent[] {
-  return [...findEclipses(jdStartUt, jdEndUt), ...findPlanetaryEvents(jdStartUt, jdEndUt, EVENT_PLANETS, model)]
+  return [
+    ...findEclipses(jdStartUt, jdEndUt),
+    ...findPlanetaryEvents(jdStartUt, jdEndUt, EVENT_PLANETS, model),
+    ...findGreatestElongations(jdStartUt, jdEndUt, model),
+    ...findPlanetConjunctions(jdStartUt, jdEndUt, undefined, model),
+  ]
     .sort((a, b) => a.jdUt - b.jdUt);
 }

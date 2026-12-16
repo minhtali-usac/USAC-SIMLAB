@@ -1,0 +1,295 @@
+{
+  "generated": "2026-12-16T18:39:26.338Z",
+  "method": "Analytic critical curve (Bardeen 1973) vs the capture border bisected on integrated geodesics; G = c = M = 1",
+  "maxEdgeRelErr": 9.536743172944284e-8,
+  "shadow": [
+    {
+      "a": 0,
+      "inclDeg": 2,
+      "meanDiameter": 10.39229629808584,
+      "width": 10.392304845413264,
+      "height": 10.392304845413264,
+      "shift": 0,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0,
+      "inclDeg": 17,
+      "meanDiameter": 10.39229629808584,
+      "width": 10.392304845413264,
+      "height": 10.392304845413264,
+      "shift": 0,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0,
+      "inclDeg": 45,
+      "meanDiameter": 10.39229629808584,
+      "width": 10.392304845413264,
+      "height": 10.392304845413264,
+      "shift": 0,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0,
+      "inclDeg": 70,
+      "meanDiameter": 10.39229629808584,
+      "width": 10.392304845413264,
+      "height": 10.392304845413264,
+      "shift": 0,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0,
+      "inclDeg": 90,
+      "meanDiameter": 10.39229629808584,
+      "width": 10.392304845413264,
+      "height": 10.392304845413264,
+      "shift": 0,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.3,
+      "inclDeg": 2,
+      "meanDiameter": 10.339519640808327,
+      "width": 10.33949454026198,
+      "height": 10.339556418997768,
+      "shift": 0.02115704080842029,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.3,
+      "inclDeg": 17,
+      "meanDiameter": 10.341718722223028,
+      "width": 10.339373575970571,
+      "height": 10.344072359921933,
+      "shift": 0.17719361062025207,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.3,
+      "inclDeg": 45,
+      "meanDiameter": 10.352556566209826,
+      "width": 10.338935945816008,
+      "height": 10.366103751154245,
+      "shift": 0.42794507889492595,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.3,
+      "inclDeg": 70,
+      "meanDiameter": 10.362598699190153,
+      "width": 10.338761138894697,
+      "height": 10.38620991486024,
+      "shift": 0.5679620969774608,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.3,
+      "inclDeg": 90,
+      "meanDiameter": 10.365670660323014,
+      "width": 10.338751083289846,
+      "height": 10.392301375183305,
+      "shift": 0.604169091922691,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.6,
+      "inclDeg": 2,
+      "meanDiameter": 10.169662833174957,
+      "width": 10.1695059461425,
+      "height": 10.169830002676985,
+      "shift": 0.04385319616413552,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.6,
+      "inclDeg": 17,
+      "meanDiameter": 10.178452893425497,
+      "width": 10.16696140689525,
+      "height": 10.189887095911317,
+      "shift": 0.36697558583507517,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.6,
+      "inclDeg": 45,
+      "meanDiameter": 10.222308145848395,
+      "width": 10.157872111842188,
+      "height": 10.284881260132817,
+      "shift": 0.8824337604649108,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.6,
+      "inclDeg": 70,
+      "meanDiameter": 10.263603717396121,
+      "width": 10.154341201327224,
+      "height": 10.367802100534341,
+      "shift": 1.165990593475613,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.6,
+      "inclDeg": 90,
+      "meanDiameter": 10.27633666693985,
+      "width": 10.154143014365111,
+      "height": 10.392303784174032,
+      "shift": 1.238577823749777,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.9,
+      "inclDeg": 2,
+      "meanDiameter": 9.832354831629553,
+      "width": 9.83175469224427,
+      "height": 9.83297020579843,
+      "shift": 0.07167803904303405,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.9,
+      "inclDeg": 17,
+      "meanDiameter": 9.848986865819414,
+      "width": 9.806789328006328,
+      "height": 9.890002436026474,
+      "shift": 0.600227062118281,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.9,
+      "inclDeg": 45,
+      "meanDiameter": 9.939732127821179,
+      "width": 9.713513133987641,
+      "height": 10.139269034197989,
+      "shift": 1.439696579713848,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.9,
+      "inclDeg": 70,
+      "meanDiameter": 10.0355379766575,
+      "width": 9.678539490230452,
+      "height": 10.33664920541437,
+      "shift": 1.8841454006694358,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.9,
+      "inclDeg": 90,
+      "meanDiameter": 10.066443951932253,
+      "width": 9.676740633922833,
+      "height": 10.392295637431683,
+      "shift": 1.9939489134852493,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.998,
+      "inclDeg": 2,
+      "meanDiameter": 9.661016188949034,
+      "width": 9.65999683645779,
+      "height": 9.662043571403922,
+      "shift": 0.08397529225162481,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.998,
+      "inclDeg": 17,
+      "meanDiameter": 9.673616081987609,
+      "width": 9.599998991600021,
+      "height": 9.742472099806418,
+      "shift": 0.7077951921450523,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.998,
+      "inclDeg": 45,
+      "meanDiameter": 9.739730928480315,
+      "width": 9.268213710441492,
+      "height": 10.074614911276191,
+      "shift": 1.7664199180261406,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.998,
+      "inclDeg": 70,
+      "meanDiameter": 9.837584753719733,
+      "width": 9.113644094013813,
+      "height": 10.323605244443657,
+      "shift": 2.319011477594869,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    },
+    {
+      "a": 0.998,
+      "inclDeg": 90,
+      "meanDiameter": 9.876038538811923,
+      "width": 9.107554065952788,
+      "height": 10.392301484951297,
+      "shift": 2.4428892384235663,
+      "tracedVsAnalyticRel": 9.536743172944284e-8
+    }
+  ],
+  "orbits": [
+    {
+      "a": 0,
+      "iscoPrograde": 6,
+      "iscoRetrograde": 6,
+      "photonOmegaPrograde": 0.19245008972987526,
+      "omegaTimesXiMinus1": 0
+    },
+    {
+      "a": 0.3,
+      "iscoPrograde": 4.97861683057595,
+      "iscoRetrograde": 6.949272527004718,
+      "photonOmegaPrograde": 0.2190481440463322,
+      "omegaTimesXiMinus1": -2.220446049250313e-16
+    },
+    {
+      "a": 0.6,
+      "iscoPrograde": 3.829069418813151,
+      "iscoRetrograde": 7.850686185306578,
+      "photonOmegaPrograde": 0.2605188603842369,
+      "omegaTimesXiMinus1": 0
+    },
+    {
+      "a": 0.9,
+      "iscoPrograde": 2.320883041761887,
+      "iscoRetrograde": 8.717352279606489,
+      "photonOmegaPrograde": 0.3515653477989932,
+      "omegaTimesXiMinus1": -4.440892098500626e-16
+    },
+    {
+      "a": 0.998,
+      "iscoPrograde": 1.2369706551751847,
+      "iscoRetrograde": 8.99437445480357,
+      "photonOmegaPrograde": 0.47373432286666867,
+      "omegaTimesXiMinus1": 1.9984014443252818e-15
+    }
+  ],
+  "ehtM87": {
+    "source": "https://arxiv.org/abs/1906.11238",
+    "ringDiameterUas": 42,
+    "ringDiameterErr": 3,
+    "thetaGUas": 3.8,
+    "thetaGErr": 0.4,
+    "massSolar": 6500000000,
+    "massErr": 700000000,
+    "distanceMpc": 16.8,
+    "distanceErr": 0.8,
+    "inclinationDeg": 17,
+    "shadowUas": [
+      {
+        "a": 0,
+        "diameter": 39.49072593272619
+      },
+      {
+        "a": 0.5,
+        "diameter": 38.93962266694686
+      },
+      {
+        "a": 0.94,
+        "diameter": 37.17887266570934
+      }
+    ]
+  }
+}

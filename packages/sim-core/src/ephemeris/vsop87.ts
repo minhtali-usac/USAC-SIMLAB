@@ -90,3 +90,11 @@ export function vsop87OrbitPath(body: VsopBody, jdTt: number, n = 360): Vec3[] {
   for (let k = 0; k <= n; k++) pts.push(vsop87Heliocentric(body, jdTt + (k / n - 0.5) * period));
   return pts;
 }
+
+/**
+ * Largest heliocentric direction error against JPL Horizons (DE441) over 1800–2200 [arcsec], from
+ * docs/validation/E1-vsop87.json (1000 epochs per planet); test/ephemeris-e1.test.ts keeps it in step with the fixture.
+ */
+export const VSOP87_MAX_ERROR_ARCSEC: Record<VsopBody, number> = {
+  mercury: 1.19, venus: 1.01, earth: 0.75, mars: 0.91, jupiter: 0.94, saturn: 1.13, uranus: 2.17, neptune: 4.41,
+};

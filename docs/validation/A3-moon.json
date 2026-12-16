@@ -4,45 +4,45 @@
     "phases": "JPL Horizons API (DE441), quantity 31 apparent ecliptic lon/lat of date, geocentre, 6 h grid + Lagrange interpolation",
     "riseSet": "JPL Horizons API (DE441), R_T_S_ONLY='TVH' (refracted apparent horizon), 1-min resolution, UT"
   },
-  "generated": "2026-10-21T03:56:13.196Z",
+  "generated": "2026-12-16T18:25:58.874Z",
   "phases": {
     "all": {
       "n": 1533,
-      "meanMin": 0.022572073101297517,
-      "medianAbsMin": 0.05089022219181061,
-      "p95AbsMin": 0.16177810728549957,
+      "meanMin": 0.01810577473878394,
+      "medianAbsMin": 0.04985623061656952,
+      "p95AbsMin": 0.15865065157413483,
       "maxAbsMin": 0.2864699810743332,
       "missing": 0
     },
     "newMoon": {
       "n": 384,
-      "meanMin": 0.009083971381187439,
-      "medianAbsMin": 0.051678791642189026,
-      "p95AbsMin": 0.15586316585540771,
+      "meanMin": 0.004592711920849979,
+      "medianAbsMin": 0.051680803298950195,
+      "p95AbsMin": 0.15486404299736023,
       "maxAbsMin": 0.2864699810743332,
       "missing": 0
     },
     "firstQuarter": {
       "n": 384,
-      "meanMin": 0.028884057537652552,
-      "medianAbsMin": 0.05183771252632141,
-      "p95AbsMin": 0.17086677253246307,
+      "meanMin": 0.02434788504615426,
+      "medianAbsMin": 0.05027666687965393,
+      "p95AbsMin": 0.1702357828617096,
       "maxAbsMin": 0.2370663732290268,
       "missing": 0
     },
     "fullMoon": {
       "n": 382,
-      "meanMin": 0.012465371550377751,
-      "medianAbsMin": 0.04483312368392944,
-      "p95AbsMin": 0.15026137232780457,
+      "meanMin": 0.008063466332033666,
+      "medianAbsMin": 0.046612098813056946,
+      "p95AbsMin": 0.15226498246192932,
       "maxAbsMin": 0.24845167994499207,
       "missing": 0
     },
     "lastQuarter": {
       "n": 383,
-      "meanMin": 0.039847240279922286,
-      "medianAbsMin": 0.053975433111190796,
-      "p95AbsMin": 0.1640848070383072,
+      "meanMin": 0.035411799739919814,
+      "medianAbsMin": 0.05074940621852875,
+      "p95AbsMin": 0.15623800456523895,
       "maxAbsMin": 0.21814607083797455,
       "missing": 0
     },
@@ -53,7 +53,7 @@
     "method": "root-finding on the Almanac low-precision series (before 2026-10)",
     "all": {
       "n": 1533,
-      "meanMin": 0.15117928006644352,
+      "meanMin": 0.14670466256934836,
       "medianAbsMin": 8.034310340881348,
       "p95AbsMin": 20.056614875793457,
       "maxAbsMin": 29.4398832321167,

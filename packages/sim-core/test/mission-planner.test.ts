@@ -11,6 +11,8 @@ import {
   hohmann,
   hyperbolicCaptureBurn,
   hyperbolicDepartureBurn,
+  MISSION_BENCHMARKS,
+  computeBenchmark,
   idealHohmannBetween,
 } from '../src';
 
@@ -131,6 +133,35 @@ describe('Porkchop grid computation (sim-core/orbits/porkchop.ts)', () => {
     expect(grid.bestC3!.c3).toBeGreaterThan(8);
     expect(grid.bestC3!.c3).toBeLessThan(14);
     expect(grid.bestC3!.vInfDep ** 2).toBeCloseTo(grid.bestC3!.c3, 12);
+    // Both lobes are there (NASA/TM-2010-216764 Table 2: type I 11.11, type II 9.144 km²/s², optimised off-grid) …
+    expect(grid.bestC3TypeI!.transferAngleDeg).toBeLessThan(180);
+    expect(grid.bestC3TypeII!.transferAngleDeg).toBeGreaterThan(180);
+    expect(Math.abs(grid.bestC3TypeII!.c3 - 9.144)).toBeLessThan(0.3);
+    expect(Math.abs(grid.bestC3TypeI!.c3 - 11.11)).toBeLessThan(0.6);
+    // … and no cell is left without a solution.
+    expect(Array.from(grid.c3).every(Number.isFinite)).toBe(true);
     expect(grid.bestTotal!.vInfTotal).toBeLessThanOrEqual(grid.bestC3!.vInfTotal + 1e-12);
+  });
+});
+
+describe('Published figures (validation/missionBenchmarks.ts)', () => {
+  it('NASA/TM-2010-216764 energy minima: C3 within 0.5 %, arrival v∞ within 10 m/s', () => {
+    for (const b of MISSION_BENCHMARKS.filter((x) => x.source === 'NASA-HB' && x.transferMode === 'lambert')) {
+      const c = computeBenchmark(b);
+      expect(Math.abs(c.c3 / b.published.c3! - 1), b.id).toBeLessThan(5e-3);
+      expect(Math.abs(c.vInfArr - b.published.vInfArr!), b.id).toBeLessThan(0.01);
+    }
+  });
+  it('the ideal Hohmann transfer undercuts the real 2026 type II minimum by 5 % in C3 and 3 % in arrival v∞', () => {
+    const b = MISSION_BENCHMARKS.find((x) => x.id === 'hohmann')!, c = computeBenchmark(b);
+    expect(c.c3).toBeCloseTo(2.945 ** 2, 1);
+    expect(c.vInfArr).toBeCloseTo(2.649, 2);
+    expect(c.c3 / b.published.c3! - 1).toBeCloseTo(-0.05, 2);
+    expect(c.vInfArr / b.published.vInfArr! - 1).toBeCloseTo(-0.03, 2);
+  });
+  it('Mars Reconnaissance Orbiter insertion: ~1,000 m/s into a 35 h orbit', () => {
+    const c = computeBenchmark(MISSION_BENCHMARKS.find((x) => x.id === 'MRO')!);
+    expect(Math.abs(c.dvCapture - 1.0)).toBeLessThan(0.1);
+    expect(Math.abs(c.capturePeriodH - 35)).toBeLessThan(1);
   });
 });

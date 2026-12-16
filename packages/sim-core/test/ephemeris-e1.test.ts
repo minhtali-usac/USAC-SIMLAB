@@ -6,7 +6,7 @@ import {
   vsop87Heliocentric, vsop87State, vsop87PeriodDays, vsop87OrbitPath, sunBarycentric,
   SATELLITES, SATELLITE_ERROR_DEG, satellitePosition, satelliteOrbitPath, satellitesOf, THEORY_FRAME,
   iauOrientation, poleEcliptic, bodyToEcliptic, matVec, planetHeliocentric, rotationPeriodHours, isRetrogradeRotator,
-  EARTH_MOON_MASS_RATIO, earthMoonBarycentre, jdUtToTt, dateToJD, sunDiscCoverage, sunlightFraction, AU,
+  EARTH_MOON_MASS_RATIO, VSOP87_MAX_ERROR_ARCSEC, earthMoonBarycentre, jdUtToTt, dateToJD, sunDiscCoverage, sunlightFraction, AU,
   type VsopBody, type Vec3,
 } from '../src';
 
@@ -27,6 +27,9 @@ describe('E1 · VSOP87 planets vs JPL Horizons DE441', () => {
   it('1800–2200: every planet within 5.5″ (inner planets and Jupiter/Saturn within 1.5″, Uranus 2.7″)', () => {
     const limit: Record<string, number> = { mercury: 1.5, venus: 1.3, earth: 1.0, mars: 1.2, jupiter: 1.2, saturn: 1.5, uranus: 2.7, neptune: 5.5 };
     for (const [id, max] of Object.entries(limit)) expect(modern[id].angleArcsec.max, id).toBeLessThan(max);
+  });
+  it('the error bounds shown in Orrery (VSOP87_MAX_ERROR_ARCSEC) are the measured maxima', () => {
+    for (const p of r.modern.planets) expect(p.angleArcsec.max, p.planet).toBeCloseTo(VSOP87_MAX_ERROR_ARCSEC[p.planet as VsopBody], 1);
   });
   it('−3000…+3000: degrades gracefully (inner planets < 20″, giants < 6′)', () => {
     const limit: Record<string, number> = { mercury: 20, venus: 15, earth: 22, mars: 13, jupiter: 190, saturn: 380, uranus: 75, neptune: 110 };
@@ -174,9 +177,11 @@ describe('E1 · IAU orientation of the planets', () => {
     // the fact sheet quotes the tilt to the planet's own orbit (the IAU pole is tied to the invariable plane, a degree off at most)
     expect(Math.abs(obliquity(planet as VsopBody) - tilt)).toBeLessThan(0.6);
   });
-  it('Earth: pole at the ecliptic latitude 66.56°, W = 190.147° at J2000 (UT1)', () => {
+  it('Earth: pole at the ecliptic latitude 66.56°, W = GMST − 90° at J2000 (UT1), i.e. the IAU 190.147° at J2000 TDB', () => {
     const o = iauOrientation('earth', J2000, J2000);
-    expect(o.primeMeridianDeg).toBeCloseTo(190.147, 3);
+    expect(o.primeMeridianDeg).toBeCloseTo(280.46062 - 90, 4); // Meeus eq. 12.4
+    // 12:00 TDB is 63.83 s earlier in UT1; the IAU constant is given to ~0.05° (its own rate and epoch are rounded)
+    expect(Math.abs(iauOrientation('earth', J2000, J2000 - 63.83 / 86400).primeMeridianDeg - 190.147)).toBeLessThan(0.06);
     expect(poleEcliptic(o)[2]).toBeCloseTo(Math.cos((23.4393 * Math.PI) / 180), 3);
   });
   it('Jupiter: IAU pole α₀ = 268.06°, δ₀ = 64.50° and System III rotation 870.536°/day', () => {

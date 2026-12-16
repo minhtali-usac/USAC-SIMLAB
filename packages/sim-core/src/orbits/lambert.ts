@@ -19,7 +19,8 @@ export function stumpffS(z: number): number {
   return 1 / 6 - z / 120 + (z * z) / 5040;
 }
 export function stumpffC(z: number): number {
-  if (z > 1e-8) return (1 - Math.cos(Math.sqrt(z))) / z;
+  // 2 sin²(√z/2)/z, not (1 − cos √z)/z: the latter cancels to 0 as √z → 2π (zero-revolution limit)
+  if (z > 1e-8) { const h = Math.sin(Math.sqrt(z) / 2); return (2 * h * h) / z; }
   if (z < -1e-8) return (Math.cosh(Math.sqrt(-z)) - 1) / -z;
   return 0.5 - z / 24 + (z * z) / 720;
 }
@@ -46,7 +47,9 @@ export function solveLambert(r1: Vec3, r2: Vec3, dt: number, mu: number, prograd
   const A = Math.sin(dth) * Math.sqrt((R1 * R2) / (1 - Math.cos(dth)));
   if (!Number.isFinite(A) || Math.abs(A) < 1e-14 * Math.sqrt(R1 * R2)) return null; // Δθ = 0 or π: plane undefined
   const sqmu = Math.sqrt(mu);
-  const y = (z: number) => R1 + R2 + (A * (z * stumpffS(z) - 1)) / Math.sqrt(stumpffC(z));
+  // (z S − 1)/√C = −√2 cos(√z/2) on 0 < z < 4π² (cosh(√−z/2) for z < 0), from the half-angle identities.
+  // The direct quotient is 0/0 at the upper bracket and used to reject every Δθ > π (type II) transfer.
+  const y = (z: number) => R1 + R2 - Math.SQRT2 * A * (z >= 0 ? Math.cos(Math.sqrt(z) / 2) : Math.cosh(Math.sqrt(-z) / 2));
   const F = (z: number) => {
     const yz = y(z);
     if (yz < 0) return -sqmu * dt; // below the y = 0 boundary the time is shorter than any solution

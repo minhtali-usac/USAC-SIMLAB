@@ -41,6 +41,8 @@ export interface PorkchopOptimum {
   tofDays: number;
   i: number;
   j: number;
+  /** Heliocentric transfer angle Δθ [deg]: below 180° = type I, above = type II. */
+  transferAngleDeg: number;
 }
 
 export interface PorkchopGrid {
@@ -64,11 +66,15 @@ export interface PorkchopGrid {
   bestC3: PorkchopOptimum | null;
   /** Grid cell minimising |v∞,dep| + |v∞,arr|. */
   bestTotal: PorkchopOptimum | null;
+  /** Grid cells minimising C3 among type I (Δθ < 180°) and type II (Δθ > 180°) transfers. */
+  bestC3TypeI: PorkchopOptimum | null;
+  bestC3TypeII: PorkchopOptimum | null;
 }
 
 /**
  * Evaluate a 2D porkchop grid of zero-revolution prograde Lambert transfers.
- * NaN marks cells where no zero-revolution solution exists (e.g. Δθ ≈ 0° or 180°).
+ * Both type I (Δθ < 180°) and type II (Δθ > 180°) are covered; near 180° the plane is ill-defined and the energy spikes.
+ * NaN marks the isolated cells where the solver finds no solution (Δθ = 0° or exactly 180°).
  */
 export function computePorkchopGrid(params: PorkchopParams): PorkchopGrid {
   const { from, to, jdStart, jdEnd, tofMin, tofMax } = params;
@@ -84,6 +90,8 @@ export function computePorkchopGrid(params: PorkchopParams): PorkchopGrid {
 
   let bestC3: PorkchopOptimum | null = null;
   let bestTotal: PorkchopOptimum | null = null;
+  let bestC3TypeI: PorkchopOptimum | null = null;
+  let bestC3TypeII: PorkchopOptimum | null = null;
 
   for (let j = 0; j < nt; j++) {
     const tof = tofMin + ((tofMax - tofMin) * j) / (nt - 1);
@@ -107,14 +115,17 @@ export function computePorkchopGrid(params: PorkchopParams): PorkchopGrid {
       vInfArr[idx] = va;
       vInfTotal[idx] = totVal;
 
-      if (!bestC3 || c3Val < bestC3.c3) {
-        bestC3 = { c3: c3Val, vInfDep: vd, vInfArr: va, vInfTotal: totVal, jdDep, tofDays: tof, i, j };
-      }
-      if (!bestTotal || totVal < bestTotal.vInfTotal) {
-        bestTotal = { c3: c3Val, vInfDep: vd, vInfArr: va, vInfTotal: totVal, jdDep, tofDays: tof, i, j };
-      }
+      const cell = (): PorkchopOptimum => ({
+        c3: c3Val, vInfDep: vd, vInfArr: va, vInfTotal: totVal, jdDep, tofDays: tof, i, j,
+        transferAngleDeg: (leg.dtheta * 180) / Math.PI,
+      });
+      if (!bestC3 || c3Val < bestC3.c3) bestC3 = cell();
+      if (!bestTotal || totVal < bestTotal.vInfTotal) bestTotal = cell();
+      if (leg.dtheta < Math.PI) {
+        if (!bestC3TypeI || c3Val < bestC3TypeI.c3) bestC3TypeI = cell();
+      } else if (!bestC3TypeII || c3Val < bestC3TypeII.c3) bestC3TypeII = cell();
     }
   }
 
-  return { from, to, jdStart, jdEnd, tofMin, tofMax, nd, nt, c3, vInfDep, vInfArr, vInfTotal, bestC3, bestTotal };
+  return { from, to, jdStart, jdEnd, tofMin, tofMax, nd, nt, c3, vInfDep, vInfArr, vInfTotal, bestC3, bestTotal, bestC3TypeI, bestC3TypeII };
 }

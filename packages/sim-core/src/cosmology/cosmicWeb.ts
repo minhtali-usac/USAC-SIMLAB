@@ -40,7 +40,7 @@ export interface ParticleOpts {
 
 /**
  * Particle positions (interleaved xyz in [0, box)), Jacobian density ρ/ρ̄ and web type (0–3) for every grid cell.
- * The GPU shader in apps/web f6 mirrors this function exactly.
+ * The GPU shader in apps/portal f6 mirrors this function exactly.
  */
 export function lptParticles(F: LptFields, o: ParticleOpts) {
   const { N, box, disp1, disp2, eig } = F, M = N * N * N, cell = box / N;
