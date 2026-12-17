@@ -88,20 +88,20 @@ export const lesson: Lesson = {
     },
   ],
   instructor: {
-    vi: 'Lưu ý Gate 3: mô-đun Kerr đang ở trạng thái chờ chuyên gia thuyết tương đối rộng rà soát độc lập trước khi công bố chính thức. Tài liệu gốc: Bardeen, Press & Teukolsky (1972) ApJ 178, 347; Chandrasekhar (1983) The Mathematical Theory of Black Holes, ch. 7; Carter (1968) Phys. Rev. 174, 1559; Misner, Thorne & Wheeler (1973) Gravitation, ch. 33.',
-    en: 'Gate 3 notice: the Kerr module is awaiting independent review by a General Relativity specialist prior to formal publication. Primary references: Bardeen, Press & Teukolsky (1972) ApJ 178, 347; Chandrasekhar (1983) The Mathematical Theory of Black Holes, ch. 7; Carter (1968) Phys. Rev. 174, 1559; Misner, Thorne & Wheeler (1973) Gravitation, ch. 33.',
+    vi: 'Tài liệu gốc: Bardeen, Press & Teukolsky (1972) ApJ 178, 347; Chandrasekhar (1983) The Mathematical Theory of Black Holes, ch. 7; Carter (1968) Phys. Rev. 174, 1559; Misner, Thorne & Wheeler (1973) Gravitation, ch. 33.',
+    en: 'Primary references: Bardeen, Press & Teukolsky (1972) ApJ 178, 347; Chandrasekhar (1983) The Mathematical Theory of Black Holes, ch. 7; Carter (1968) Phys. Rev. 174, 1559; Misner, Thorne & Wheeler (1973) Gravitation, ch. 33.',
   },
 };
 
-/** Model Card · Horizon Kerr (Gate 3 — CONDITIONAL pending GR expert review). */
+/** Model Card · D4 Kerr orbits. */
 export const card: ModelCard = {
   parts: [
     {
       fidelity: 'A',
       label: { vi: 'Mức A - Metric Boyer–Lindquist, chân trời, ergosphere, ISCO, quỹ đạo photon, thế hiệu dụng', en: 'Level A - Boyer–Lindquist metric, horizons, ergosphere, ISCO, photon orbits, effective potential' },
       body: {
-        vi: 'Các bề mặt $r_\\pm$, $r_{\\rm erg}(\\theta)$, tốc độ kéo hệ quy chiếu $\\omega(r, \\theta)$, bán kính ISCO/cận liên kết/quỹ đạo photon (Bardeen et al. 1972), tham số va chạm tới hạn $\\xi_c$ và thế hiệu dụng $V_{\\rm eff}(r)$ được tính giải tích trên float64. Trạng thái: chờ chuyên gia GR xác nhận.',
-        en: 'Surfaces $r_\\pm$, $r_{\\rm erg}(\\theta)$, frame dragging $\\omega(r, \\theta)$, ISCO/marginally-bound/photon radii (Bardeen et al. 1972), critical impact parameters $\\xi_c$ and $V_{\\rm eff}(r)$ are analytic in float64. Status: pending GR expert sign-off.',
+        vi: 'Các bề mặt $r_\\pm$, $r_{\\rm erg}(\\theta)$, tốc độ kéo hệ quy chiếu $\\omega(r, \\theta)$, bán kính ISCO/cận liên kết/quỹ đạo photon (Bardeen et al. 1972), tham số va chạm tới hạn $\\xi_c$ và thế hiệu dụng $V_{\\rm eff}(r)$ được tính giải tích trên float64.',
+        en: 'Surfaces $r_\\pm$, $r_{\\rm erg}(\\theta)$, frame dragging $\\omega(r, \\theta)$, ISCO/marginally-bound/photon radii (Bardeen et al. 1972), critical impact parameters $\\xi_c$ and $V_{\\rm eff}(r)$ are analytic in float64.',
       },
     },
     {
@@ -122,8 +122,8 @@ export const card: ModelCard = {
     },
   ],
   fidelityNote: {
-    vi: 'CONDITIONAL: chưa công bố chính thức cho tới khi chuyên gia GR rà soát độc lập toàn bộ công thức, quy ước dấu và bộ test.',
-    en: 'CONDITIONAL: not formally published until an independent GR specialist reviews all equations, sign conventions and test cases.',
+    vi: 'Mức A, B, C là phân loại nội bộ của USAC SimLab.',
+    en: 'Levels A, B, C are USAC SimLab’s internal scale.',
   },
   equations: [],
   methods: [
@@ -188,25 +188,23 @@ export const card: ModelCard = {
 - **Quỹ đạo photon & tham số va chạm tới hạn** (Bardeen et al. 1972 eq. 2.18; Chandrasekhar 1983 §63): $a = 0 \\to 3M, \\pm 3\\sqrt{3}M$; $a = 1 \\to 1M (+2M)$ và $4M (-7M)$; kiểm tra $R_{\\rm null} = R'_{\\rm null} = 0$.
 - **Giới hạn $a \\to 0$ trùng Schwarzschild:** khớp thế hiệu dụng, quỹ đạo tròn, tiến động eliptic $p = 14, e = 0{,}5$ ($< 10^{-5}$ tương đối) và góc lệch ánh sáng.
 - **Bảo toàn dọc quỹ đạo tích phân** (cả xích đạo lẫn 3D nghiêng $Q > 0$, cả hạt lẫn photon): $|\\Delta H| < 10^{-9}$, $|\\Delta Q| < 10^{-8}$, $|\\Delta E|, |\\Delta L_z| < 10^{-12}$.
-- **TODO: cần xác minh** bởi chuyên gia GR: (1) rà soát ký hiệu & quy ước dấu LNRF/Carter; (2) kiểm chứng tiến động Lense–Thirring trên quỹ đạo cầu nghiêng (Wilkins 1972) và quỹ đạo rơi cực ($L_z = 0$ qua trục cực trong toạ độ Kerr–Schild).`,
+- **Chưa có test riêng:** tiến động nút Lense–Thirring trên quỹ đạo cầu nghiêng (Wilkins 1972) và quỹ đạo rơi cực ($L_z = 0$ qua trục cực).`,
     en: `Automated test suite in \`packages/sim-core/test/kerr-d4.test.ts\`:
 
 - **Prograde/retrograde ISCO** (Bardeen et al. 1972 eq. 2.21): $a = 0 \\to 6M$; $a = 1 \\to 1M$ (prograde, $E \\to 1/\\sqrt{3}$), $9M$ (retrograde, $E = 5/(3\\sqrt{3})$); $a = 0.998$ (Thorne 1974) $\\to 1.237M$; inflection check $R = R' = R'' = 0$ at $a = 0.25, 0.5, 0.8, 0.95$.
 - **Photon orbits & critical impact parameters** (Bardeen et al. 1972 eq. 2.18; Chandrasekhar 1983 §63): $a = 0 \\to 3M, \\pm 3\\sqrt{3}M$; $a = 1 \\to 1M (+2M)$ and $4M (-7M)$; $R_{\\rm null} = R'_{\\rm null} = 0$ verified.
 - **$a \\to 0$ Schwarzschild limit:** matches effective potential, circular orbits, exact elliptic periapsis advance at $p = 14, e = 0.5$ ($< 10^{-5}$ relative) and light deflection.
 - **Conservation along integrated geodesics** (equatorial and 3D inclined $Q > 0$, timelike and null): $|\\Delta H| < 10^{-9}$, $|\\Delta Q| < 10^{-8}$, $|\\Delta E|, |\\Delta L_z| < 10^{-12}$.
-- **TODO: cần xác minh** by a GR specialist: (1) audit LNRF/Carter sign conventions; (2) verify Lense–Thirring nodal precession on inclined spherical orbits (Wilkins 1972) and polar $L_z = 0$ axis crossings (horizon-penetrating Kerr–Schild coordinates).`,
+- **No dedicated test yet:** Lense–Thirring nodal precession on inclined spherical orbits (Wilkins 1972) and polar plunges ($L_z = 0$ through the axis).`,
   },
   validation: { vi: [], en: [] },
   errors: { vi: [], en: [] },
   limitations: {
     vi: [
       'Toạ độ Boyer–Lindquist kỳ dị tại chân trời $r_+$ nên tích phân dừng ở $r_+ + 0{,}002M$ (chưa dùng toạ độ xuyên chân trời Kerr–Schild).',
-      'Chưa được chuyên gia GR ký duyệt độc lập.',
     ],
     en: [
       'Boyer–Lindquist coordinates are singular at $r_+$, so integration stops at $r_+ + 0.002M$ (horizon-penetrating Kerr–Schild coordinates not yet implemented).',
-      'Not yet independently signed off by a GR specialist.',
     ],
   },
   references: [

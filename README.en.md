@@ -12,8 +12,8 @@ From the motion of the Sun to mysterious black holes, every simulation lets you 
 [**Try it online**](https://usac-simlab.clbtvusac.com/) · [3D Solar System](https://usac-simlab.clbtvusac.com/#/m/e1) · [Tiếng Việt](README.md) · [Validation reports](docs/validation)
 
 ![Licence](https://img.shields.io/badge/licence-GPL--2.0--or--later-blue)
-![Simulations](https://img.shields.io/badge/simulations-21-orange)
-![Tests](https://img.shields.io/badge/tests-490%20passing-brightgreen)
+![Simulations](https://img.shields.io/badge/simulations-23-orange)
+![Tests](https://img.shields.io/badge/tests-492%20passing-brightgreen)
 ![Validation reports](https://img.shields.io/badge/validation%20reports-19-brightgreen)
 ![Languages](https://img.shields.io/badge/languages-Vietnamese%20%C2%B7%20English-lightgrey)
 [![CI](https://github.com/minhtali-usac/USAC-SIMLAB/actions/workflows/ci.yml/badge.svg)](https://github.com/minhtali-usac/USAC-SIMLAB/actions/workflows/ci.yml)
@@ -72,7 +72,7 @@ Bilingual Vietnamese and English. Free software under the GNU GPL; simulation st
 </tr>
 <tr>
 <td width="50%"><img src="docs/images/a3-moon.jpg" alt="Phases of the Moon"><br><sub><b>A3 · Phases of the Moon.</b> Three synchronised views on a real date; major-phase times agree with JPL Horizons to within 0.3 minutes.</sub></td>
-<td width="50%"><img src="docs/images/home.jpg" alt="USAC SimLab home page"><br><sub><b>Home.</b> 21 simulations in six groups, three levels: Explore, Learn, Advanced.</sub></td>
+<td width="50%"><img src="docs/images/home.jpg" alt="USAC SimLab home page"><br><sub><b>Home.</b> 23 simulations in six groups, three levels: Explore, Learn, Advanced.</sub></td>
 </tr>
 </table>
 
@@ -94,7 +94,7 @@ One detail shows how we work: while measuring, we found that VSOP87's "Earth" se
 
 ## The simulations
 
-Six groups, 21 simulations. Level **A** is a validated quantitative model, **B** a simplified model with stated scope, **C** an illustration (USAC SimLab's internal labels).
+Six groups, 23 simulations. Level **A** is a validated quantitative model, **B** a simplified model with stated scope, **C** an illustration (USAC SimLab's internal labels).
 
 | Code | Simulation | Level | Highlights |
 |---|---|---|---|
@@ -113,7 +113,9 @@ Six groups, 21 simulations. Level **A** is a validated quantitative model, **B**
 | D1 | Gravitational time and GPS | A | Clocks on the geoid: +38.58 μs/day, matching Ashby (2003); Pound-Rebka |
 | D2 | Schwarzschild vs Newton | B | float64 geodesics, effective potential, ISCO, 43″/century |
 | D3 | Schwarzschild black hole | B | Real-time GPU ray tracing, Doppler disc, two clocks during infall |
+| D4 | Rotating black hole (Kerr) | B | float64 orbits, ergosphere, both ISCOs, Carter constant conservation |
 | D5 | Gravitational lensing | A | Backward ray tracing, Einstein ring, microlensing |
+| D6 | Spinning black hole image | B | float64 ray tracing; shadow edge within 10⁻⁴ of the analytic one; Page-Thorne disc; compared with M87* |
 | D8 | FLRW cosmology | B | Planck 2018: age 13.79 Gyr, a(t), distance measures |
 | **E1** | **3D Solar System** | **A** | **VSOP87, 17 moons, IAU spin axes, Celestia-style light and shadow (see above)** |
 | F1 | 3D electromagnetic waves | A | Linear, circular, elliptical polarisation via Jones vectors; full spectrum from 1 pm to 1 km; real sources (21 cm, Hα, Cu Kα, 511 keV) |
@@ -167,7 +169,7 @@ Requires Node.js 24 (the version CI uses).
 ```bash
 npm install
 npm run dev          # opens http://localhost:5173
-npm test             # 490 tests (400 physics + 90 interface)
+npm test             # 492 tests (400 physics + 92 interface)
 npm run typecheck    # strict TypeScript for the core and the web app
 npm run build        # static site of the portal and three labs in apps/portal/dist, deployable to any static host
 npm run validate     # regenerate every validation report in docs/validation

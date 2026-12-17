@@ -13,10 +13,12 @@ const LAB_EXPECTED: Record<string, string> = {
   b4: './mission/#/?tab=nbody',
   d2: './horizon/#/?tab=geodesics',
   d3: './horizon/#/?tab=blackhole',
+  d4: './horizon/#/?tab=kerr',
+  d6: './horizon/#/?tab=kerrimage',
 };
 
 describe('legacy module redirect table (Gate 0 + Gate 1 Orrery + Gate 2 Mission + Gate 3 Horizon)', () => {
-  it('has a redirect entry for every id in registry.ts (Orrery e1/a3/f3, Mission b1-b4, Horizon d2/d3, portal for the rest)', () => {
+  it('has a redirect entry for every id in registry.ts (Orrery e1/a3/f3, Mission b1-b4, Horizon d2/d3/d4/d6, portal for the rest)', () => {
     for (const m of MODULES) {
       if (m.id in LAB_EXPECTED) {
         expect(MODULE_REDIRECTS[m.id]).toEqual({ kind: 'external', url: LAB_EXPECTED[m.id] });

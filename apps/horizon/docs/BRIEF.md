@@ -11,7 +11,7 @@
 ## Đạt khi
 
 1. Bán kính bóng, ISCO và tần số quỹ đạo photon khớp nghiệm giải tích trong dung sai ghi ở Model Card.
-2. Một chuyên gia thuyết tương đối rộng ký duyệt. **Chưa có.** Hai tab Kerr mang nhãn "Chờ GR" cho tới lúc đó.
+2. Một chuyên gia thuyết tương đối rộng ký duyệt. **Đã có:** chủ dự án báo chuyên gia xác nhận đúng ngày 17/12/2026 (trong kho chưa có biên bản rà soát).
 
 ## Khung nhìn
 

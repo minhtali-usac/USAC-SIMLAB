@@ -12,8 +12,8 @@ Từ chuyển động của Mặt Trời đến những hố đen bí ẩn, mỗ
 [**Dùng thử trực tuyến**](https://usac-simlab.clbtvusac.com/) · [Hệ Mặt Trời 3D](https://usac-simlab.clbtvusac.com/#/m/e1) · [Tiếng Anh](README.en.md) · [Báo cáo kiểm chứng](docs/validation)
 
 ![Giấy phép](https://img.shields.io/badge/giấy%20phép-GPL--2.0--or--later-blue)
-![Mô phỏng](https://img.shields.io/badge/mô%20phỏng-21-orange)
-![Kiểm thử](https://img.shields.io/badge/kiểm%20thử-490%20đạt-brightgreen)
+![Mô phỏng](https://img.shields.io/badge/mô%20phỏng-23-orange)
+![Kiểm thử](https://img.shields.io/badge/kiểm%20thử-492%20đạt-brightgreen)
 ![Báo cáo kiểm chứng](https://img.shields.io/badge/báo%20cáo%20kiểm%20chứng-22-brightgreen)
 ![Ngôn ngữ](https://img.shields.io/badge/ngôn%20ngữ-Việt%20%C2%B7%20Anh-lightgrey)
 [![CI](https://github.com/minhtali-usac/USAC-SIMLAB/actions/workflows/ci.yml/badge.svg)](https://github.com/minhtali-usac/USAC-SIMLAB/actions/workflows/ci.yml)
@@ -72,7 +72,7 @@ Song ngữ Việt - Anh. Mã nguồn tự do theo GNU GPL, trạng thái mô ph�
 </tr>
 <tr>
 <td width="50%"><img src="docs/images/a3-moon.jpg" alt="Các pha Mặt Trăng"><br><sub><b>A3 · Các pha Mặt Trăng.</b> Ba góc nhìn đồng bộ theo ngày thật; thời điểm các pha chính lệch không quá 0,3 phút so với JPL Horizons.</sub></td>
-<td width="50%"><img src="docs/images/home.jpg" alt="Trang chủ USAC SimLab"><br><sub><b>Trang chủ.</b> 21 mô phỏng trong sáu nhóm, ba cấp độ Khám phá, Học tập, Chuyên sâu.</sub></td>
+<td width="50%"><img src="docs/images/home.jpg" alt="Trang chủ USAC SimLab"><br><sub><b>Trang chủ.</b> 23 mô phỏng trong sáu nhóm, ba cấp độ Khám phá, Học tập, Chuyên sâu.</sub></td>
 </tr>
 </table>
 
@@ -94,7 +94,7 @@ Một chi tiết nhỏ cho thấy cách chúng tôi làm việc: khi đo, chúng
 
 ## Các mô phỏng
 
-Sáu nhóm, 21 mô phỏng. Mức **A** là mô hình định lượng đã kiểm chứng, mức **B** là mô hình đơn giản hoá có ghi rõ phạm vi, mức **C** là minh hoạ (nhãn nội bộ của USAC SimLab).
+Sáu nhóm, 23 mô phỏng. Mức **A** là mô hình định lượng đã kiểm chứng, mức **B** là mô hình đơn giản hoá có ghi rõ phạm vi, mức **C** là minh hoạ (nhãn nội bộ của USAC SimLab).
 
 | Mã | Mô phỏng | Mức | Điểm nổi bật |
 |---|---|---|---|
@@ -113,7 +113,9 @@ Sáu nhóm, 21 mô phỏng. Mức **A** là mô hình định lượng đã ki�
 | D1 | Thời gian hấp dẫn và GPS | A | Đồng hồ trên geoid: +38,58 μs/ngày, khớp Ashby (2003); Pound-Rebka |
 | D2 | Schwarzschild và Newton | B | Đường trắc địa float64, thế hiệu dụng, ISCO, 43″/thế kỷ |
 | D3 | Hố đen Schwarzschild | B | Dò tia GPU thời gian thực, đĩa Doppler, hai đồng hồ khi rơi vào |
+| D4 | Hố đen quay (Kerr) | B | Quỹ đạo float64, ergosphere, ISCO hai chiều, bảo toàn hằng số Carter |
 | D5 | Thấu kính hấp dẫn | A | Dò tia ngược, vòng Einstein, microlensing |
+| D6 | Ảnh hố đen quay | B | Dò tia float64; rìa bóng lệch nghiệm giải tích dưới 10⁻⁴; đĩa Page-Thorne; so với M87* |
 | D8 | Vũ trụ học FLRW | B | Planck 2018: tuổi 13,79 tỉ năm, a(t), các loại khoảng cách |
 | **E1** | **Hệ Mặt Trời 3D** | **A** | **VSOP87, 17 vệ tinh, trục quay IAU, ánh sáng và bóng kiểu Celestia (xem phần trên)** |
 | F1 | Sóng điện từ 3D | A | Phân cực thẳng, tròn, elip theo vectơ Jones; toàn phổ 1 pm đến 1 km; nguồn thật (21 cm, Hα, Cu Kα, 511 keV) |
@@ -167,7 +169,7 @@ Yêu cầu Node.js 24 (phiên bản CI dùng).
 ```bash
 npm install
 npm run dev          # mở http://localhost:5173
-npm test             # 490 test (400 vật lý + 90 giao diện)
+npm test             # 492 test (400 vật lý + 92 giao diện)
 npm run typecheck    # TypeScript strict cho lõi, ui-kit và cả bốn app
 npm run build        # bản tĩnh của portal và ba lab trong apps/portal/dist, triển khai lên bất kỳ host tĩnh nào
 npm run validate     # tạo lại mọi báo cáo kiểm chứng trong docs/validation

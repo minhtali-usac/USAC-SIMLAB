@@ -19,7 +19,7 @@ export interface ResolvedRedirect {
  * Per-module overrides for standalone lab apps:
  *  - Gate 1: Orrery owns E1, A3, F3
  *  - Gate 2: Mission owns B1, B2, B3, B4
- *  - Gate 3: Horizon owns D2, D3 (D4 Kerr stays unpublished on portal until GR expert sign-off)
+ *  - Gate 3: Horizon owns D2, D3, D4, D6
  */
 const LAB_OVERRIDES: Partial<Record<string, RedirectTarget>> = {
   e1: { kind: 'external', url: './orrery/#/' },
@@ -31,6 +31,8 @@ const LAB_OVERRIDES: Partial<Record<string, RedirectTarget>> = {
   b4: { kind: 'external', url: './mission/#/?tab=nbody' },
   d2: { kind: 'external', url: './horizon/#/?tab=geodesics' },
   d3: { kind: 'external', url: './horizon/#/?tab=blackhole' },
+  d4: { kind: 'external', url: './horizon/#/?tab=kerr' },
+  d6: { kind: 'external', url: './horizon/#/?tab=kerrimage' },
 };
 
 /**

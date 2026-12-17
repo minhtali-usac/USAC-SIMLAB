@@ -9,9 +9,6 @@
  *  - Chandrasekhar, S. (1983). "The Mathematical Theory of Black Holes." Oxford University Press, ch. 7.
  *  - Carter, B. (1968). "Global Structure of the Kerr Family of Gravitational Fields." Phys. Rev. 174, 1559.
  *  - Misner, C. W., Thorne, K. S. & Wheeler, J. A. (1973). "Gravitation." W. H. Freeman, ch. 33.
- *
- * Status: Pending independent General Relativity (GR) expert review before formal publication
- * (see docs/ops/gate3-brief.md).
  */
 import { dopri5, type Deriv } from '../math/ode';
 

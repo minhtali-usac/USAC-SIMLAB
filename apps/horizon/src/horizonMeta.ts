@@ -41,11 +41,11 @@ export const VIEW_BUNDLE: Record<HorizonTab, { meta: ModuleMeta; lesson: Lesson;
   kerr: {
     meta: {
       id: 'horizon-d4',
-      code: 'Horizon · Kerr (GR review)',
+      code: 'Horizon · D4',
       group: 'D',
       fidelity: 'B',
       ready: true,
-      title: { vi: 'Hố đen quay Kerr (chờ chuyên gia GR rà soát)', en: 'Rotating Kerr Black Hole (pending GR review)' },
+      title: { vi: 'Hố đen quay Kerr', en: 'Rotating Kerr Black Hole' },
       summary: {
         vi: 'Tích phân geodesic Kerr trong toạ độ Boyer–Lindquist (float64), thế hiệu dụng, ISCO thuận/nghịch, ergosphere, kéo hệ quy chiếu và bảo toàn hằng số Carter Q.',
         en: 'Float64 Boyer–Lindquist Kerr geodesic integrator, effective potential, prograde/retrograde ISCO, ergosphere, frame dragging and Carter constant Q conservation.',
@@ -57,11 +57,11 @@ export const VIEW_BUNDLE: Record<HorizonTab, { meta: ModuleMeta; lesson: Lesson;
   kerrimage: {
     meta: {
       id: 'horizon-d6',
-      code: 'Horizon · Kerr image (GR review)',
+      code: 'Horizon · D6',
       group: 'D',
       fidelity: 'B',
       ready: true,
-      title: { vi: 'Ảnh hố đen quay: bóng và đĩa (chờ chuyên gia GR rà soát)', en: 'Spinning black hole image: shadow and disk (pending GR review)' },
+      title: { vi: 'Ảnh hố đen quay: bóng và đĩa', en: 'Spinning black hole image: shadow and disk' },
       summary: {
         vi: 'Bóng và đĩa mỏng quanh hố đen Kerr, mỗi điểm ảnh là một tia float64; rìa bóng đối chiếu công thức Bardeen và ảnh M87* của EHT.',
         en: 'Shadow and thin disk around a Kerr black hole, one float64 ray per pixel; the edge is checked against Bardeen’s formula and the EHT image of M87*.',

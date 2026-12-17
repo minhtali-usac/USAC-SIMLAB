@@ -133,11 +133,11 @@ export function App() {
     playToggleRef.current = fn;
   }, []);
 
-  const navTabs: { id: HorizonTab; label: string; draft?: boolean }[] = [
+  const navTabs: { id: HorizonTab; label: string }[] = [
     { id: 'geodesics', label: tx({ vi: 'Geodesic (D2)', en: 'Geodesics (D2)' }) },
     { id: 'blackhole', label: tx({ vi: 'Hố đen Schwarzschild (D3)', en: 'Schwarzschild BH (D3)' }) },
-    { id: 'kerr', label: tx({ vi: 'Kerr · Spin & Ergosphere', en: 'Kerr · Spin & Ergosphere' }), draft: true },
-    { id: 'kerrimage', label: tx({ vi: 'Kerr · Ảnh & bóng', en: 'Kerr · Image & shadow' }), draft: true },
+    { id: 'kerr', label: tx({ vi: 'Kerr · Spin & Ergosphere', en: 'Kerr · Spin & Ergosphere' }) },
+    { id: 'kerrimage', label: tx({ vi: 'Kerr · Ảnh & bóng', en: 'Kerr · Image & shadow' }) },
   ];
 
   const renderLayout = ({
@@ -193,11 +193,6 @@ export function App() {
                 title={`${item.label} (${idx + 1})`}
               >
                 {item.label}
-                {item.draft && (
-                  <span className="horizon-draft-pill">
-                    {tx({ vi: 'Chờ GR', en: 'GR review' })}
-                  </span>
-                )}
               </button>
             ))}
           </nav>

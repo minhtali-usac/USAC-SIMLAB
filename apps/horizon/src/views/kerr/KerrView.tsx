@@ -16,7 +16,6 @@ import {
   type KerrGeodesicResult,
 } from '@usac/sim-core';
 import {
-  FidelityBadge,
   Section,
   Slider,
   Toggle,
@@ -624,17 +623,6 @@ export function KerrView({
     ),
     panel: (
       <>
-        <div className="review-banner" role="status">
-          <FidelityBadge level="B" short />
-          <div>
-            <strong>{tx({ vi: 'Chờ chuyên gia GR rà soát (CONDITIONAL):', en: 'Pending GR expert review (CONDITIONAL):' })}</strong>{' '}
-            {tx({
-              vi: 'Phần Kerr chỉ dùng cho kiểm thử nội bộ trong Horizon v1 và chưa công bố chính thức trên trang chủ cho tới khi chuyên gia thuyết tương đối rộng ký duyệt.',
-              en: 'This Kerr module is for internal verification in Horizon v1 and is not formally published on the portal until signed off by a General Relativity specialist.',
-            })}
-          </div>
-        </div>
-
         <div className="horizon-panel-card">
           <Section title={tx({ vi: 'Hình học Kerr & tham số phóng', en: 'Kerr geometry & launch parameters' })} dot="var(--grpD)">
             <Segmented<KerrViewMode>

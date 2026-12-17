@@ -99,8 +99,8 @@ export const card: ModelCard = {
     },
   ],
   fidelityNote: {
-    vi: 'Chờ chuyên gia thuyết tương đối rộng rà soát trước khi công bố chính thức.',
-    en: 'Awaiting review by a General Relativity specialist before formal publication.',
+    vi: 'Mức A, B, C là phân loại nội bộ của USAC SimLab.',
+    en: 'Levels A, B, C are USAC SimLab’s internal scale.',
   },
   equations: [],
   methods: [
@@ -140,22 +140,20 @@ export const card: ModelCard = {
 - **Dò tia so với giải tích:** rìa tìm bằng chia đôi trên tia tích phân lệch dưới $10^{-4}$ (tương đối), với $a$ từ 0 tới 0,998 và góc nhìn 2°–90°. Phép so này cũng chạy trực tiếp trên bảng điều khiển.
 - **Tần số quỹ đạo photon:** bằng $1/\\xi_c$ tới $10^{-12}$; photon tích phân quay đúng nhịp đó tới $10^{-6}$.
 - **Đĩa:** công thức đóng của Page & Thorne khớp tích phân số tới $10^{-4}$.
-- **EHT M87\\*:** đường kính bóng 9,6–10,4 $GM/c^2$ trên toàn dải, trùng khoảng EHT (2019, Paper I) nêu cho vòng photon. Với $GM/(c^2D) = 3{,}8 \\pm 0{,}4$ µas, bóng nằm trong sai số của vòng $42 \\pm 3$ µas.
-- **TODO: cần xác minh** bởi chuyên gia GR: quy ước dấu của $\\alpha$, $\\xi$ và hướng quay trên ảnh.`,
+- **EHT M87\\*:** đường kính bóng 9,6–10,4 $GM/c^2$ trên toàn dải, trùng khoảng EHT (2019, Paper I) nêu cho vòng photon. Với $GM/(c^2D) = 3{,}8 \\pm 0{,}4$ µas, bóng nằm trong sai số của vòng $42 \\pm 3$ µas.`,
     en: `Tests: \`packages/sim-core/test/kerr-image.test.ts\`.
 
 - **Shadow radius:** equals $3\\sqrt{3}$ to 12 decimals at $a = 0$. Edge-on, both sides match the equatorial critical impact parameters to $10^{-6}$.
 - **Ray tracing vs analytic:** the edge bisected on integrated rays differs by less than $10^{-4}$ (relative) for $a$ from 0 to 0.998 and viewing angles 2°–90°. The same comparison runs live in the panel.
 - **Photon-orbit frequency:** equals $1/\\xi_c$ to $10^{-12}$; an integrated photon circles at that rate to $10^{-6}$.
 - **Disk:** the closed Page & Thorne formula matches numerical quadrature to $10^{-4}$.
-- **EHT M87\\*:** the shadow diameter spans 9.6–10.4 $GM/c^2$ over the whole range, the interval EHT (2019, Paper I) quotes for the photon ring. With $GM/(c^2D) = 3.8 \\pm 0.4$ µas the shadow lies within the errors of the $42 \\pm 3$ µas ring.
-- **TODO: needs verification** by a GR specialist: sign conventions of $\\alpha$, $\\xi$ and the sense of rotation in the image.`,
+- **EHT M87\\*:** the shadow diameter spans 9.6–10.4 $GM/c^2$ over the whole range, the interval EHT (2019, Paper I) quotes for the photon ring. With $GM/(c^2D) = 3.8 \\pm 0.4$ µas the shadow lies within the errors of the $42 \\pm 3$ µas ring.`,
   },
   validation: { vi: [], en: [] },
   errors: { vi: [], en: [] },
   limitations: {
-    vi: ['Ảnh có tối đa 520 điểm ngang, nên các vòng photon bậc cao rất mảnh không hiện ra.', 'Đĩa đứng yên theo thời gian, không có xoáy hay điểm nóng.', 'Chưa được chuyên gia GR ký duyệt.'],
-    en: ['Images are at most 520 pixels wide, so the very thin higher-order photon rings are not resolved.', 'The disk is steady: no turbulence or hot spots.', 'Not yet signed off by a GR specialist.'],
+    vi: ['Ảnh có tối đa 520 điểm ngang, nên các vòng photon bậc cao rất mảnh không hiện ra.', 'Đĩa đứng yên theo thời gian, không có xoáy hay điểm nóng.'],
+    en: ['Images are at most 520 pixels wide, so the very thin higher-order photon rings are not resolved.', 'The disk is steady: no turbulence or hot spots.'],
   },
   references: [
     'Bardeen, J. M. (1973). Timelike and null geodesics in the Kerr metric. In Black Holes (Les Astres Occlus), Gordon & Breach, p. 215.',

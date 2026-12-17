@@ -335,8 +335,8 @@ export function BlackHoleView({
         <Section title={tx({ vi: 'Hố đen quay (Kerr)', en: 'Rotating Black Hole (Kerr)' })} open={false}>
           <div className="field-hint">
             {tx({
-              vi: 'Khung nhìn này chỉ mô phỏng Schwarzschild (spin a = 0). Chuyển sang tab Kerr để khảo sát ISCO, ergosphere, kéo hệ quy chiếu và geodesic Kerr float64 (đang chờ chuyên gia GR rà soát).',
-              en: 'This view models non-rotating Schwarzschild spacetime (a = 0). Switch to the Kerr tab to explore ISCO, ergosphere, frame dragging and float64 Kerr geodesics (pending GR expert review).',
+              vi: 'Khung nhìn này chỉ mô phỏng Schwarzschild (spin a = 0). Chuyển sang tab Kerr để khảo sát ISCO, ergosphere, kéo hệ quy chiếu và geodesic Kerr float64.',
+              en: 'This view models non-rotating Schwarzschild spacetime (a = 0). Switch to the Kerr tab to explore ISCO, ergosphere, frame dragging and float64 Kerr geodesics.',
             })}
           </div>
           <button className="btn small" onClick={() => onSwitchTab('kerr')}>

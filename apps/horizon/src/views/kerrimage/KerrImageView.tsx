@@ -8,7 +8,7 @@ import {
   type KerrImage,
 } from '@usac/sim-core';
 import {
-  FidelityBadge, Readout, Readouts, Section, Segmented, Slider, Toggle, fix, sci, setParams, useLevelAtLeast, useParam, useT,
+  Readout, Readouts, Section, Segmented, Slider, Toggle, fix, sci, setParams, useLevelAtLeast, useParam, useT,
 } from '@usac/ui-kit';
 import { label, withAlpha } from '@usac/ui-kit/canvas';
 import { useCanvas2D } from '@usac/ui-kit/hooks';
@@ -210,16 +210,6 @@ export function KerrImageView({ registerTogglePlay, renderLayout }: {
     ),
     panel: (
       <>
-        <div className="review-banner">
-          <FidelityBadge level="B" short />
-          <div>
-            <strong>{tx({ vi: 'Chờ chuyên gia GR rà soát.', en: 'Pending GR expert review.' })}</strong>{' '}
-            {tx({
-              vi: 'Kết quả đã khớp nghiệm giải tích trong bộ test, nhưng chưa có chuyên gia thuyết tương đối rộng ký duyệt.',
-              en: 'Results match the analytic solutions in the tests, but no General Relativity specialist has signed them off yet.',
-            })}
-          </div>
-        </div>
         <div className="horizon-panel-card">
           <Section title={tx({ vi: 'Hố đen và góc nhìn', en: 'Black hole and viewing angle' })} dot="var(--grpD)">
             <Slider label={tx({ vi: 'Spin a/M', en: 'Spin a/M' })} value={spin} min={0} max={0.998} step={0.002} onChange={setSpin} display={fix(spin, 3, lang)} />
